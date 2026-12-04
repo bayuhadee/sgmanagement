@@ -30,7 +30,7 @@ class ApprovalSettings extends Page
 
     protected static string|UnitEnum|null $navigationGroup = 'Pengaturan';
 
-    protected static ?int $navigationSort = 3;
+    protected static ?int $navigationSort = 4;
 
     protected static ?string $navigationLabel = 'Batas approval';
 

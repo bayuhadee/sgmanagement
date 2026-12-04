@@ -3,12 +3,14 @@
 namespace App\Filament\Resources\Branches;
 
 use App\Filament\Resources\Branches\Pages\ManageBranches;
+use App\Filament\Resources\Departments\DepartmentResource;
 use App\Models\ActivityLog;
 use App\Models\Branch;
 use App\Models\OperationalProblem;
 use App\Models\PurchaseRequisition;
 use App\Models\WorkOrder;
 use BackedEnum;
+use Filament\Actions\Action;
 use Filament\Actions\EditAction;
 use Filament\Forms\Components\TextInput;
 use Filament\Forms\Components\Toggle;
@@ -98,16 +100,24 @@ class BranchResource extends Resource
     public static function table(Table $table): Table
     {
         return $table
-            ->modifyQueryUsing(fn (Builder $query) => $query->with('managers'))
+            ->modifyQueryUsing(fn (Builder $query) => $query->with(['managers', 'departments']))
             ->defaultSort('code')
             ->columns([
                 TextColumn::make('code')->label('Kode')->badge()->color('primary')->sortable(),
                 TextColumn::make('name')->label('Nama')->searchable()->weight('medium'),
+                TextColumn::make('departments.code')->label('Departemen')->badge()->color('info')
+                    ->state(fn (Branch $record): array => $record->departments->where('is_active', true)->pluck('code')->all())
+                    ->placeholder('Belum ada'),
                 TextColumn::make('managers.name')->label('Manager')->badge()->color('gray')->placeholder('Belum ada'),
                 TextColumn::make('google_place_id')->label('Place ID')->placeholder('Belum diisi')->limit(20)->toggleable(),
                 IconColumn::make('is_active')->label('Aktif')->boolean()->alignCenter(),
             ])
             ->recordActions([
+                Action::make('departments')
+                    ->label('Departemen')
+                    ->icon(Heroicon::OutlinedRectangleGroup)
+                    ->color('gray')
+                    ->url(fn (Branch $record): string => DepartmentResource::getUrl('index', ['filters' => ['branch_id' => ['value' => $record->id]]])),
                 EditAction::make()
                     ->using(function (Branch $record, array $data): Branch {
                         if (self::hasDocuments($record)) {

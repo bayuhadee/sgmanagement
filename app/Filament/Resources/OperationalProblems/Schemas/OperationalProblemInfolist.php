@@ -35,7 +35,7 @@ class OperationalProblemInfolist
                                 TextEntry::make('date')->label('Tanggal')->date('d M Y'),
                                 TextEntry::make('branch.name')->label('Cabang'),
                                 TextEntry::make('department')->label('Departemen')
-                                    ->formatStateUsing(fn (OperationalProblem $record): string => $record->departmentEnum()->label()),
+                                    ->formatStateUsing(fn (OperationalProblem $record): string => $record->departmentName()),
                                 TextEntry::make('creator.name')->label('Dilaporkan oleh'),
                                 TextEntry::make('urgency')->label('Urgensi')->badge()->placeholder('Belum ditentukan'),
                                 TextEntry::make('title')->label('Judul')->weight('semibold')->columnSpanFull(),

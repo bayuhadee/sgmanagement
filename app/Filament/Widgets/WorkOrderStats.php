@@ -25,7 +25,7 @@ class WorkOrderStats extends StatsOverviewWidget
 
     protected function getStats(): array
     {
-        $wo = WorkOrder::whereIn('branch_id', $this->branchIds())->active()
+        $wo = WorkOrder::visibleTo(auth()->user())->whereIn('branch_id', $this->branchIds())->active()
             ->whereBetween('date', [$this->monthStart(), $this->monthEnd()])->get();
         $url = WorkOrderResource::getUrl();
 

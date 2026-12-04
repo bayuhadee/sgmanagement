@@ -85,7 +85,8 @@ class WorkOrderResource extends Resource
     {
         $user = auth()->user();
 
-        return $user->isOperator() && $user->primaryBranch() !== null;
+        return ($user->isOperator() && $user->primaryBranch() !== null)
+            || ($user->isManager() && $user->branchIds() !== []);
     }
 
     public static function canEdit(Model $record): bool

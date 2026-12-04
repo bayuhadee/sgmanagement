@@ -49,10 +49,20 @@ trait HasApprovalFlow
 
     // ---------------------------------------------------------- permissions
 
+    /** Operator cabang, atau manager yang membuat dokumen ini. */
     public function canEdit(User $user): bool
     {
-        return $user->isOperator() && $user->canAccessBranch($this->branch_id)
-            && ! $this->isCancelled() && ! $this->isFinalLocked();
+        return $this->isHandledBy($user) && ! $this->isCancelled() && ! $this->isFinalLocked();
+    }
+
+    /** Yang mengurus dokumen: operator cabangnya, atau manager pembuatnya. */
+    public function isHandledBy(User $user): bool
+    {
+        if (! $user->canAccessBranch($this->branch_id)) {
+            return false;
+        }
+
+        return $user->isOperator() || ($user->isManager() && (int) $this->created_by === $user->id);
     }
 
     public function canManagerDecide(User $user): bool
@@ -69,7 +79,7 @@ trait HasApprovalFlow
 
     public function canChangeProgress(User $user): bool
     {
-        return $user->isOperator() && $user->canAccessBranch($this->branch_id) && ! $this->isCancelled()
+        return $this->isHandledBy($user) && ! $this->isCancelled()
             && $this->isApprovalComplete() && ! $this->isFinalLocked();
     }
 

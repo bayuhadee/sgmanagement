@@ -2,9 +2,9 @@
 
 namespace App\Models\Concerns;
 
-use App\Enums\Department;
 use App\Models\Attachment;
 use App\Models\Branch;
+use App\Models\Department;
 use App\Models\User;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
@@ -47,10 +47,19 @@ trait BranchDocument
         return $this->morphMany(Attachment::class, 'attachable')->orderBy('id');
     }
 
-    /** Hanya dokumen dari cabang yang boleh diakses user. */
+    /**
+     * Operator & manager: dokumen dari cabangnya. Owner: hanya dokumen yang sudah di-approve manager.
+     */
     public function scopeVisibleTo(Builder $q, User $user): Builder
     {
-        return $user->isOwner() ? $q : $q->whereIn($this->getTable().'.branch_id', $user->branchIds());
+        return $user->isOwner()
+            ? $q->where($this->getTable().'.manager_status', 'approve')
+            : $q->whereIn($this->getTable().'.branch_id', $user->branchIds());
+    }
+
+    public function canView(User $user): bool
+    {
+        return $user->isOwner() ? $this->managerStatusValue() === 'approve' : $user->canAccessBranch($this->branch_id);
     }
 
     public function scopeActive(Builder $q): Builder
@@ -63,9 +72,10 @@ trait BranchDocument
         return $this->cancelled_at !== null;
     }
 
-    public function departmentEnum(): Department
+    /** Nama departemen (kode departemen tersimpan di kolom `department`). */
+    public function departmentName(): string
     {
-        return Department::from($this->department);
+        return Department::nameFor($this->branch_id, $this->department);
     }
 
     /**

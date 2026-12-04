@@ -3,12 +3,13 @@
 namespace Database\Seeders;
 
 use App\Models\Branch;
+use App\Models\Department;
 use App\Models\Setting;
 use App\Models\User;
 use Illuminate\Database\Seeder;
 
 /**
- * Data awal: 7 cabang, 1 owner, batas approval.
+ * Data awal: 7 cabang (masing-masing dengan departemen bawaan), 1 owner, batas approval.
  * Password awal diambil dari SEED_PASSWORD (.env); WAJIB diganti setelah login pertama.
  */
 class DatabaseSeeder extends Seeder
@@ -24,8 +25,15 @@ class DatabaseSeeder extends Seeder
             'SCK' => 'SG Central Kitchen',
             'SCT' => 'SG Catering',
         ];
+        $departments = ['BAR' => 'Bar', 'KIT' => 'Kitchen', 'SRV' => 'Service', 'OTH' => 'Other'];
+
         foreach ($branches as $code => $name) {
-            Branch::updateOrCreate(['code' => $code], ['name' => $name, 'is_active' => true]);
+            $branch = Branch::updateOrCreate(['code' => $code], ['name' => $name, 'is_active' => true]);
+
+            // Hanya dibuat bila belum ada, agar perubahan owner tidak tertimpa.
+            foreach ($departments as $deptCode => $deptName) {
+                Department::firstOrCreate(['branch_id' => $branch->id, 'code' => $deptCode], ['name' => $deptName]);
+            }
         }
 
         Setting::put(Setting::WO_THRESHOLD, 500000);

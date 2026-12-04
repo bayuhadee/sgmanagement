@@ -30,6 +30,11 @@ class Branch extends Model
         return $this->code.' · '.$this->name;
     }
 
+    public function departments(): HasMany
+    {
+        return $this->hasMany(Department::class)->orderBy('name');
+    }
+
     public function dailySales(): HasMany
     {
         return $this->hasMany(DailySale::class);

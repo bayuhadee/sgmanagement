@@ -38,7 +38,7 @@ class WorkOrderInfolist
                                 TextEntry::make('date')->label('Tanggal')->date('d M Y'),
                                 TextEntry::make('branch.name')->label('Cabang'),
                                 TextEntry::make('department')->label('Departemen')
-                                    ->formatStateUsing(fn (WorkOrder $record): string => $record->departmentEnum()->label()),
+                                    ->formatStateUsing(fn (WorkOrder $record): string => $record->departmentName()),
                                 TextEntry::make('type')->label('Jenis')->badge(),
                                 TextEntry::make('creator.name')->label('Dibuat oleh'),
                                 TextEntry::make('description')->label('Deskripsi')->columnSpanFull()->prose(),

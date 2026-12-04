@@ -32,7 +32,7 @@ class ListWorkOrders extends ListRecords
     public function export(): BinaryFileResponse
     {
         $rows = $this->getFilteredSortedTableQuery()->with(['branch', 'creator'])->get()->map(fn (WorkOrder $w) => [
-            $w->number, $w->date->format('Y-m-d'), $w->branch->name, $w->departmentEnum()->label(), $w->type->label(),
+            $w->number, $w->date->format('Y-m-d'), $w->branch->name, $w->departmentName(), $w->type->label(),
             $w->description, $w->estimated_cost, $w->actual_cost, $w->workLabel()[0], $w->manager_status->label(),
             $w->manager_note, $w->owner_status->label(), $w->owner_note, $w->creator?->name, $w->cancel_reason,
         ])->all();

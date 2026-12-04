@@ -2,7 +2,7 @@
 
 @section('sheet')
 <div class="meta">
-  <span><b>Tanggal:</b> {{ tgl($doc->date, true) }}</span><span><b>Departemen:</b> {{ $doc->departmentEnum()->label() }}</span>
+  <span><b>Tanggal:</b> {{ tgl($doc->date, true) }}</span><span><b>Departemen:</b> {{ $doc->departmentName() }}</span>
   <span><b>Manager:</b> {{ $doc->manager_status->label() }}</span><span><b>Owner:</b> {{ $doc->owner_status->label() }}</span>
   <span><b>Status pembelian:</b> {{ $doc->purchaseLabel()[0] }}</span>
 </div>

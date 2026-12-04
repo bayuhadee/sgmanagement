@@ -3,7 +3,6 @@
 namespace App\Filament\Resources\WorkOrders\Tables;
 
 use App\Enums\ApprovalStatus;
-use App\Enums\Department;
 use App\Enums\OwnerStatus;
 use App\Enums\WoType;
 use App\Filament\Resources\WorkOrders\Schemas\WorkOrderInfolist;
@@ -14,6 +13,7 @@ use Filament\Actions\ViewAction;
 use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Filters\SelectFilter;
 use Filament\Tables\Table;
+use Illuminate\Database\Eloquent\Model;
 
 class WorkOrdersTable
 {
@@ -29,7 +29,7 @@ class WorkOrdersTable
                 TextColumn::make('branch.code')->label('Cabang')->badge()->color('gray')
                     ->tooltip(fn (WorkOrder $r): string => $r->branch->name),
                 TextColumn::make('department')->label('Dept')
-                    ->formatStateUsing(fn (string $state): string => Department::from($state)->label())
+                    ->formatStateUsing(fn (string $state, Model $record): string => $record->departmentName())
                     ->toggleable(isToggledHiddenByDefault: true),
                 TextColumn::make('description')->label('Deskripsi')->limit(70)->wrap()->searchable()
                     ->extraCellAttributes(['style' => 'min-width: 16rem'])
@@ -48,9 +48,10 @@ class WorkOrdersTable
                 Fields::branchFilter(),
                 Fields::periodFilter(),
                 Fields::statusFilter('owner_status', OwnerStatus::options(), 'Status owner'),
-                Fields::statusFilter('manager_status', ApprovalStatus::options(), 'Status manager'),
+                Fields::statusFilter('manager_status', ApprovalStatus::options(), 'Status manager')
+                    ->visible(fn (): bool => ! auth()->user()->isOwner()),
                 SelectFilter::make('type')->label('Jenis')->options(WoType::class),
-                SelectFilter::make('department')->label('Departemen')->options(Department::class),
+                Fields::departmentFilter(),
             ])
             ->filtersFormColumns(2)
             ->recordActions([

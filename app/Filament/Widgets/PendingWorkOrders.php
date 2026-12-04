@@ -21,7 +21,7 @@ class PendingWorkOrders extends TableWidget
     {
         return $table
             ->heading('WO tertunda paling lama')
-            ->query(fn (): Builder => WorkOrder::query()->with('branch')->whereIn('branch_id', $this->branchIds())->active()
+            ->query(fn (): Builder => WorkOrder::visibleTo(auth()->user())->with('branch')->whereIn('branch_id', $this->branchIds())->active()
                 ->where(fn ($q) => $q->where('manager_status', 'waiting')
                     ->orWhere(fn ($q) => $q->where('manager_status', 'approve')->where('owner_status', 'waiting')))
                 ->orderBy('date')->orderBy('id'))

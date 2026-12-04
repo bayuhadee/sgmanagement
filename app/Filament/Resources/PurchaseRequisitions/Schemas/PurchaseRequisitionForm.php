@@ -2,13 +2,11 @@
 
 namespace App\Filament\Resources\PurchaseRequisitions\Schemas;
 
-use App\Enums\Department;
 use App\Filament\Support\Fields;
 use App\Models\PurchaseRequisition;
 use App\Models\Setting;
 use Filament\Forms\Components\Repeater;
 use Filament\Forms\Components\Repeater\TableColumn;
-use Filament\Forms\Components\Select;
 use Filament\Forms\Components\TextInput;
 use Filament\Schemas\Components\Callout;
 use Filament\Schemas\Components\Section;
@@ -22,15 +20,25 @@ class PurchaseRequisitionForm
     {
         $threshold = Setting::threshold(Setting::PR_THRESHOLD);
 
+        // Manager yang membuat dokumen memilih cabang; dokumennya otomatis approve manager.
+        $asManager = fn (?PurchaseRequisition $record): bool => $record === null && auth()->user()->isManager();
+
         return $schema
             ->components([
+                Callout::make('PR dari manager otomatis di-approve manager')
+                    ->description('Bila estimasi ≥ batas approval, PR tetap menunggu approval owner.')
+                    ->info()
+                    ->visible($asManager)
+                    ->columnSpanFull(),
                 Callout::make('Approval sudah selesai')
                     ->description('Mengubah departemen, item, qty, unit atau estimasi akan mereset approval. Mengisi harga aktual atau menambah foto tidak mereset approval.')
                     ->info()
                     ->visible(fn (?PurchaseRequisition $record): bool => $record?->isApprovalComplete() ?? false)
                     ->columnSpanFull(),
                 Callout::make('Approval akan direset')
-                    ->description('Menyimpan perubahan akan mengembalikan status manager dan owner ke Waiting approval.')
+                    ->description(fn (): string => auth()->user()->isManager()
+                        ? 'Menyimpan perubahan mereset approval owner. Approval manager otomatis diisi lagi atas nama Anda.'
+                        : 'Menyimpan perubahan akan mengembalikan status manager dan owner ke Waiting approval.')
                     ->warning()
                     ->visible(fn (?PurchaseRequisition $record): bool => $record !== null && ! $record->isApprovalComplete())
                     ->columnSpanFull(),
@@ -42,16 +50,14 @@ class PurchaseRequisitionForm
                             ->disabled()
                             ->dehydrated(false),
                         Fields::date(),
+                        Fields::branchSelect()->visible($asManager),
                         TextInput::make('branch_label')
                             ->label('Cabang')
                             ->formatStateUsing(fn (?PurchaseRequisition $record): ?string => ($record?->branch ?? auth()->user()->primaryBranch())?->label())
                             ->disabled()
-                            ->dehydrated(false),
-                        Select::make('department')
-                            ->label('Departemen')
-                            ->options(Department::class)
-                            ->native(false)
-                            ->required(),
+                            ->dehydrated(false)
+                            ->hidden($asManager),
+                        Fields::departmentSelect(),
                     ])
                     ->columns(['md' => 2, 'xl' => 4])
                     ->columnSpanFull(),

@@ -3,7 +3,7 @@
 @section('sheet')
 <table class="kv"><tbody>
   <tr><th>Tanggal</th><td>{{ tgl($doc->date, true) }}</td></tr>
-  <tr><th>Departemen</th><td>{{ $doc->departmentEnum()->label() }}</td></tr>
+  <tr><th>Departemen</th><td>{{ $doc->departmentName() }}</td></tr>
   <tr><th>Jenis WO</th><td>{{ $doc->type->label() }}</td></tr>
   <tr><th>Deskripsi</th><td>{!! nl2br(e($doc->description)) !!}</td></tr>
   <tr><th>Estimasi biaya</th><td>{{ rp($doc->estimated_cost) }}</td></tr>

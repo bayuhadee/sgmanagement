@@ -3,7 +3,6 @@
 namespace App\Filament\Resources\OperationalProblems\Tables;
 
 use App\Enums\ApprovalStatus;
-use App\Enums\Department;
 use App\Enums\FollowStatus;
 use App\Enums\Urgency;
 use App\Filament\Resources\WorkOrders\Schemas\WorkOrderInfolist;
@@ -15,6 +14,7 @@ use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Filters\SelectFilter;
 use Filament\Tables\Table;
 use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Database\Eloquent\Model;
 
 class OperationalProblemsTable
 {
@@ -38,7 +38,7 @@ class OperationalProblemsTable
                 TextColumn::make('branch.code')->label('Cabang')->badge()->color('gray')
                     ->tooltip(fn (OperationalProblem $r): string => $r->branch->name),
                 TextColumn::make('department')->label('Dept')
-                    ->formatStateUsing(fn (string $state): string => Department::from($state)->label())
+                    ->formatStateUsing(fn (string $state, Model $record): string => $record->departmentName())
                     ->toggleable(isToggledHiddenByDefault: true),
                 TextColumn::make('title')->label('Judul')->wrap()->searchable()->limit(60),
                 TextColumn::make('urgency')->label('Urgensi')->badge()->placeholder('–'),

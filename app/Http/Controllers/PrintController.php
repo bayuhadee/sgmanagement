@@ -16,7 +16,7 @@ class PrintController extends Controller
 {
     public function workOrder(Request $request, WorkOrder $wo): View
     {
-        abort_unless($request->user()->canAccessBranch($wo->branch_id), 403);
+        abort_unless($wo->canView($request->user()), 403);
         $wo->load(['branch', 'creator', 'managerUser', 'ownerUser']);
 
         return view('wo.print', ['doc' => $wo, 'docLabel' => 'WORK ORDER',
@@ -25,7 +25,7 @@ class PrintController extends Controller
 
     public function purchaseRequisition(Request $request, PurchaseRequisition $pr): View
     {
-        abort_unless($request->user()->canAccessBranch($pr->branch_id), 403);
+        abort_unless($pr->canView($request->user()), 403);
         $pr->load(['branch', 'items', 'creator', 'managerUser', 'ownerUser']);
 
         return view('pr.print', ['doc' => $pr, 'docLabel' => 'PURCHASE REQUISITION',

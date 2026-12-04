@@ -2,11 +2,9 @@
 
 namespace App\Filament\Resources\OperationalProblems\Schemas;
 
-use App\Enums\Department;
 use App\Filament\Support\DocumentActions;
 use App\Filament\Support\Fields;
 use App\Models\OperationalProblem;
-use Filament\Forms\Components\Select;
 use Filament\Forms\Components\Textarea;
 use Filament\Forms\Components\TextInput;
 use Filament\Schemas\Components\Section;
@@ -38,11 +36,7 @@ class OperationalProblemForm
                             ->disabled()
                             ->dehydrated(false)
                             ->hidden($asManager),
-                        Select::make('department')
-                            ->label('Departemen')
-                            ->options(Department::class)
-                            ->native(false)
-                            ->required(),
+                        Fields::departmentSelect(),
                         DocumentActions::urgencyField()->visible($asManager),
                         TextInput::make('title')
                             ->label('Judul masalah')

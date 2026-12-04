@@ -5,9 +5,11 @@ namespace Tests\Feature;
 use App\Filament\Pages\ApprovalSettings;
 use App\Filament\Pages\Auth\Login;
 use App\Filament\Resources\DailySales\Pages\ManageDailySales;
+use App\Filament\Resources\Departments\Pages\ManageDepartments;
 use App\Filament\Resources\OperationalProblems\Pages\CreateOperationalProblem;
 use App\Filament\Resources\OperationalProblems\Pages\ViewOperationalProblem;
 use App\Filament\Resources\PurchaseRequisitions\Pages\CreatePurchaseRequisition;
+use App\Filament\Resources\PurchaseRequisitions\Pages\EditPurchaseRequisition;
 use App\Filament\Resources\PurchaseRequisitions\Pages\ListPurchaseRequisitions;
 use App\Filament\Resources\PurchaseRequisitions\Pages\ViewPurchaseRequisition;
 use App\Filament\Resources\Users\Pages\ManageUsers;
@@ -17,6 +19,7 @@ use App\Filament\Resources\WorkOrders\Pages\ListWorkOrders;
 use App\Filament\Resources\WorkOrders\Pages\ViewWorkOrder;
 use App\Models\Branch;
 use App\Models\DailySale;
+use App\Models\Department;
 use App\Models\OperationalProblem;
 use App\Models\PurchaseRequisition;
 use App\Models\Setting;
@@ -208,7 +211,8 @@ class WorkflowTest extends TestCase
         $wo = $this->createWo(100000);
         $this->as($this->otherOperator)->get('/wo/'.$wo->id)->assertNotFound();
         $this->as($this->manager)->get('/wo/'.$wo->id)->assertOk();
-        $this->as($this->manager)->get('/wo/create')->assertForbidden();
+        $this->as($this->owner)->get('/wo/create')->assertForbidden();
+        $this->as($this->owner)->get('/pr/create')->assertForbidden();
         $this->as($this->operator)->get('/pengaturan/users')->assertForbidden();
         $this->as($this->operator)->get('/pengaturan/approval')->assertForbidden();
         $this->as($this->otherOperator)->get('/cetak/wo/'.$wo->id)->assertForbidden();
@@ -292,7 +296,7 @@ class WorkflowTest extends TestCase
     {
         $this->actingAs($this->manager);
         Livewire::test(CreateOperationalProblem::class)
-            ->fillForm(['date' => today()->toDateString(), 'department' => 'KIT', 'branch_id' => $this->operator->primaryBranch()->id,
+            ->fillForm(['date' => today()->toDateString(), 'branch_id' => $this->operator->primaryBranch()->id, 'department' => 'KIT',
                 'urgency' => 'medium', 'title' => 'AC mati', 'description' => 'AC dapur mati'])
             ->call('create')
             ->assertHasNoFormErrors();
@@ -357,6 +361,152 @@ class WorkflowTest extends TestCase
         $this->assertSame(1000000, Setting::threshold(Setting::PR_THRESHOLD));
     }
 
+    public function test_owner_manages_departments_per_branch(): void
+    {
+        $sgw = Branch::where('code', 'SGW')->first();
+        $ksk = Branch::where('code', 'KSK')->first();
+        $this->as($this->operator)->get('/pengaturan/departemen')->assertForbidden();
+
+        $this->as($this->owner);
+        Livewire::test(ManageDepartments::class)
+            ->callAction('create', ['branch_id' => $sgw->id, 'code' => 'pas', 'name' => 'Pastry', 'is_active' => true])
+            ->assertHasNoActionErrors();
+        Livewire::test(ManageDepartments::class)
+            ->callAction('create', ['branch_id' => $sgw->id, 'code' => 'PAS', 'name' => 'Pastry 2', 'is_active' => true])
+            ->assertHasActionErrors(['code' => 'unique']);
+        Livewire::test(ManageDepartments::class)
+            ->callAction('create', ['branch_id' => $ksk->id, 'code' => 'GDG', 'name' => 'Gudang', 'is_active' => true])
+            ->assertHasNoActionErrors();
+
+        // Operator SGW memakai departemen baru cabangnya; kode masuk ke nomor dokumen.
+        $wo = $this->createWo(100000, ['department' => 'PAS']);
+        $this->assertStringContainsString('WO/SGW/PAS/', $wo->number);
+        $this->assertSame('Pastry', $wo->departmentName());
+
+        // Departemen cabang lain tidak bisa dipakai.
+        Livewire::test(CreateWorkOrder::class)
+            ->fillForm(['date' => today()->toDateString(), 'department' => 'GDG', 'type' => 'perbaikan',
+                'description' => 'Rak rusak', 'estimated_cost' => 100000])
+            ->call('create')
+            ->assertHasFormErrors(['department']);
+
+        // Departemen yang sudah dipakai: kode terkunci, tidak bisa dihapus, hanya dinonaktifkan.
+        $pas = Department::where('branch_id', $sgw->id)->where('code', 'PAS')->first();
+        $this->as($this->owner);
+        Livewire::test(ManageDepartments::class)
+            ->assertActionHidden(TestAction::make('delete')->table($pas))
+            ->callAction(TestAction::make('edit')->table($pas), ['code' => 'XYZ', 'name' => 'Pastry & Cake', 'is_active' => false])
+            ->assertHasNoActionErrors();
+        $this->assertSame(['PAS', 'Pastry & Cake', false], [$pas->fresh()->code, $pas->fresh()->name, $pas->fresh()->is_active]);
+
+        // Departemen nonaktif tidak bisa dipilih di dokumen baru, tapi dokumen lama tetap bisa diedit.
+        $this->actingAs($this->operator);
+        Livewire::test(CreateWorkOrder::class)
+            ->fillForm(['date' => today()->toDateString(), 'department' => 'PAS', 'type' => 'perbaikan',
+                'description' => 'Oven mati', 'estimated_cost' => 100000])
+            ->call('create')
+            ->assertHasFormErrors(['department']);
+        Livewire::test(EditWorkOrder::class, ['record' => $wo->id])
+            ->fillForm(['description' => 'Mesin es rusak total'])
+            ->call('save')
+            ->assertHasNoFormErrors();
+        $this->assertSame('PAS', $wo->fresh()->department);
+
+        // Departemen yang belum dipakai bisa dihapus.
+        $gdg = Department::where('branch_id', $ksk->id)->where('code', 'GDG')->first();
+        $this->as($this->owner);
+        Livewire::test(ManageDepartments::class)->callAction(TestAction::make('delete')->table($gdg));
+        $this->assertModelMissing($gdg);
+    }
+
+    public function test_manager_documents_are_auto_approved_by_manager(): void
+    {
+        $sgw = Branch::where('code', 'SGW')->first();
+        $ksk = Branch::where('code', 'KSK')->first();
+        $this->as($this->manager)->get('/wo/create')->assertOk();
+        $this->as($this->manager)->get('/pr/create')->assertOk();
+
+        // Di bawah batas: approve manager otomatis, owner "Tidak perlu", langsung siap dikerjakan.
+        Livewire::test(CreateWorkOrder::class)
+            ->fillForm(['date' => today()->toDateString(), 'branch_id' => $sgw->id, 'department' => 'BAR', 'type' => 'perbaikan',
+                'description' => 'Ganti lampu bar', 'estimated_cost' => 100000])
+            ->call('create')
+            ->assertHasNoFormErrors();
+        $small = WorkOrder::latest('id')->first();
+        $this->assertSame([$sgw->id, 'approve', 'not_required', $this->manager->id],
+            [$small->branch_id, $small->manager_status->value, $small->owner_status->value, $small->manager_by]);
+        $this->assertTrue($small->isApprovalComplete());
+
+        // Di atas batas: approve manager otomatis, menunggu owner, dan langsung terlihat owner.
+        Livewire::test(CreatePurchaseRequisition::class)
+            ->fillForm(['date' => today()->toDateString(), 'branch_id' => $sgw->id, 'department' => 'KIT',
+                'items' => [['item' => 'Kulkas', 'qty' => 1, 'unit' => 'unit', 'estimated_cost' => 5000000, 'actual_cost' => null]]])
+            ->call('create')
+            ->assertHasNoFormErrors();
+        $pr = PurchaseRequisition::latest('id')->first();
+        $this->assertSame(['approve', 'waiting'], [$pr->manager_status->value, $pr->owner_status->value]);
+        $this->as($this->owner)->get('/pr')->assertOk()->assertSee($pr->number);
+
+        // Owner reject, manager pembuat mengedit: approval owner direset, approve manager terisi lagi otomatis.
+        $this->actingAs($this->owner);
+        Livewire::test(ViewPurchaseRequisition::class, ['record' => $pr->id])->callAction('ownerReject', ['note' => 'Cari yang lebih murah']);
+        $this->actingAs($this->manager);
+        Livewire::test(EditPurchaseRequisition::class, ['record' => $pr->id])
+            ->fillForm(['items' => [['item' => 'Kulkas', 'qty' => 1, 'unit' => 'unit', 'estimated_cost' => 4000000, 'actual_cost' => null]]])
+            ->call('save')
+            ->assertHasNoFormErrors();
+        $pr->refresh();
+        $this->assertSame(['approve', 'waiting', $this->manager->id], [$pr->manager_status->value, $pr->owner_status->value, $pr->manager_by]);
+
+        // Manager tidak bisa membuat dokumen untuk cabang yang tidak dipegangnya.
+        Livewire::test(CreateWorkOrder::class)
+            ->fillForm(['date' => today()->toDateString(), 'branch_id' => $ksk->id, 'department' => 'BAR', 'type' => 'perbaikan',
+                'description' => 'Bukan cabang saya', 'estimated_cost' => 100000])
+            ->call('create')
+            ->assertHasFormErrors(['branch_id']);
+        $this->assertSame(0, WorkOrder::where('branch_id', $ksk->id)->count());
+    }
+
+    public function test_owner_only_sees_documents_approved_by_manager(): void
+    {
+        $wo = $this->createWo(600000);
+        Livewire::test(CreatePurchaseRequisition::class)
+            ->fillForm(['date' => today()->toDateString(), 'department' => 'KIT',
+                'items' => [['item' => 'Pisau', 'qty' => 1, 'unit' => 'pcs', 'estimated_cost' => 700000, 'actual_cost' => null]]])
+            ->call('create')
+            ->assertHasNoFormErrors();
+        $pr = PurchaseRequisition::latest('id')->first();
+
+        // Belum di-approve manager: owner tidak melihatnya di list, detail, cetak maupun dashboard.
+        $this->as($this->owner)->get('/wo')->assertOk()->assertDontSee($wo->number);
+        $this->as($this->owner)->get('/pr')->assertOk()->assertDontSee($pr->number);
+        $this->as($this->owner)->get('/')->assertOk()->assertDontSee($wo->number)->assertDontSee($pr->number);
+        $this->as($this->owner)->get('/wo/'.$wo->id)->assertNotFound();
+        $this->as($this->owner)->get('/pr/'.$pr->id)->assertNotFound();
+        $this->as($this->owner)->get('/cetak/wo/'.$wo->id)->assertForbidden();
+        $this->as($this->owner)->get('/cetak/pr/'.$pr->id)->assertForbidden();
+
+        // Di-reject manager: tetap tidak terlihat owner.
+        $this->actingAs($this->manager);
+        Livewire::test(ViewPurchaseRequisition::class, ['record' => $pr->id])->callAction('managerReject', ['note' => 'Harga terlalu mahal']);
+        $this->as($this->owner)->get('/pr')->assertOk()->assertDontSee($pr->number);
+
+        // Setelah di-approve manager: muncul untuk owner.
+        $this->actingAs($this->manager);
+        Livewire::test(ViewWorkOrder::class, ['record' => $wo->id])->callAction('managerApprove', ['note' => null]);
+        $this->as($this->owner)->get('/wo')->assertOk()->assertSee($wo->number);
+        $this->as($this->owner)->get('/wo/'.$wo->id)->assertOk();
+        $this->as($this->owner)->get('/cetak/wo/'.$wo->id)->assertOk();
+
+        // Diedit operator sehingga approval direset: hilang lagi dari owner sampai manager approve ulang.
+        $this->actingAs($this->operator);
+        Livewire::test(EditWorkOrder::class, ['record' => $wo->id])
+            ->fillForm(['description' => 'Mesin es rusak, kompresor mati'])
+            ->call('save')
+            ->assertHasNoFormErrors();
+        $this->as($this->owner)->get('/wo')->assertOk()->assertDontSee($wo->number);
+    }
+
     public function test_all_pages_render_for_every_role(): void
     {
         $wo = $this->createWo(600000);
@@ -367,8 +517,10 @@ class WorkflowTest extends TestCase
             ->call('create');
         $pr = PurchaseRequisition::first();
         $this->actingAs($this->manager);
+        Livewire::test(ViewWorkOrder::class, ['record' => $wo->id])->callAction('managerApprove', ['note' => null]);
+        Livewire::test(ViewPurchaseRequisition::class, ['record' => $pr->id])->callAction('managerApprove', ['note' => null]);
         Livewire::test(CreateOperationalProblem::class)
-            ->fillForm(['date' => today()->toDateString(), 'department' => 'KIT', 'branch_id' => $wo->branch_id,
+            ->fillForm(['date' => today()->toDateString(), 'branch_id' => $wo->branch_id, 'department' => 'KIT',
                 'urgency' => 'medium', 'title' => 'AC mati', 'description' => 'AC dapur mati'])
             ->call('create');
         $op = OperationalProblem::first();
@@ -383,7 +535,7 @@ class WorkflowTest extends TestCase
         foreach (['/wo/create', '/wo/'.$wo->id.'/edit', '/pr/create', '/pr/'.$pr->id.'/edit', '/op/create'] as $url) {
             $this->as($this->operator)->get($url)->assertOk();
         }
-        foreach (['/pengaturan/users', '/pengaturan/cabang', '/pengaturan/approval', '/pengaturan/log'] as $url) {
+        foreach (['/pengaturan/users', '/pengaturan/cabang', '/pengaturan/departemen', '/pengaturan/approval', '/pengaturan/log'] as $url) {
             $this->as($this->owner)->get($url)->assertOk();
         }
 

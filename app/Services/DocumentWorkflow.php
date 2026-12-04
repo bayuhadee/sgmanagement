@@ -7,6 +7,7 @@ use App\Enums\FollowStatus;
 use App\Enums\Urgency;
 use App\Models\ActivityLog;
 use App\Models\Branch;
+use App\Models\Department;
 use App\Models\OperationalProblem;
 use App\Models\PurchaseRequisition;
 use App\Models\User;
@@ -14,6 +15,7 @@ use App\Models\WorkOrder;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Validation\ValidationException;
 
 /**
  * Aturan bisnis pembuatan, edit dan keputusan dokumen WO, PR dan OP.
@@ -48,8 +50,8 @@ class DocumentWorkflow
     public static function createWorkOrder(User $user, array $data): WorkOrder
     {
         $data = self::scalar($data);
-        $branch = $user->primaryBranch();
-        abort_unless($user->isOperator() && $branch, 403);
+        $branch = self::creationBranch($user, $data);
+        self::assertDepartment($branch->id, $data['department'] ?? null);
 
         $wo = DB::transaction(function () use ($user, $branch, $data): WorkOrder {
             $wo = new WorkOrder(self::only($data, ['date', 'department', 'type', 'description', 'estimated_cost', 'actual_cost']) + ['branch_id' => $branch->id]);
@@ -57,10 +59,11 @@ class DocumentWorkflow
             $wo->created_by = $user->id;
             $wo->save();
             PhotoService::sync($wo, $data['photos'] ?? [], $user->id);
+            self::autoApproveByManager($wo, $user);
 
             return $wo;
         });
-        ActivityLog::record('create', 'wo', $wo, 'WO baru dibuat');
+        ActivityLog::record('create', 'wo', $wo, $user->isManager() ? 'WO baru dibuat manager, otomatis approve manager' : 'WO baru dibuat');
 
         return $wo;
     }
@@ -71,6 +74,7 @@ class DocumentWorkflow
     public static function updateWorkOrder(WorkOrder $wo, User $user, array $data): bool
     {
         abort_unless($wo->canEdit($user), 403, 'WO ini tidak bisa diedit.');
+        self::assertDepartment($wo->branch_id, $data['department'] ?? $wo->department, $wo->department);
         $wo->fill(self::only($data, ['date', 'department', 'type', 'description', 'estimated_cost', 'actual_cost']));
 
         return self::saveEdited($wo, $user, $data['photos'] ?? null);
@@ -84,8 +88,8 @@ class DocumentWorkflow
     public static function createPurchaseRequisition(User $user, array $data): PurchaseRequisition
     {
         $data = self::scalar($data);
-        $branch = $user->primaryBranch();
-        abort_unless($user->isOperator() && $branch, 403);
+        $branch = self::creationBranch($user, $data);
+        self::assertDepartment($branch->id, $data['department'] ?? null);
         $items = self::normalizeItems($data['items'] ?? []);
 
         $pr = DB::transaction(function () use ($user, $branch, $data, $items): PurchaseRequisition {
@@ -96,10 +100,12 @@ class DocumentWorkflow
             $pr->save();
             $pr->items()->createMany($items);
             PhotoService::sync($pr, $data['photos'] ?? [], $user->id);
+            self::autoApproveByManager($pr, $user);
 
             return $pr;
         });
-        ActivityLog::record('create', 'pr', $pr, 'PR baru dibuat · '.count($items).' item');
+        ActivityLog::record('create', 'pr', $pr, ($user->isManager() ? 'PR baru dibuat manager, otomatis approve manager' : 'PR baru dibuat')
+            .' · '.count($items).' item');
 
         return $pr;
     }
@@ -107,6 +113,7 @@ class DocumentWorkflow
     public static function updatePurchaseRequisition(PurchaseRequisition $pr, User $user, array $data): bool
     {
         abort_unless($pr->canEdit($user), 403, 'PR ini tidak bisa diedit.');
+        self::assertDepartment($pr->branch_id, $data['department'] ?? $pr->department, $pr->department);
         $pr->load('items');
         $items = self::normalizeItems($data['items'] ?? []);
 
@@ -145,6 +152,48 @@ class DocumentWorkflow
         $pr->total_actual = $actuals->isEmpty() ? null : (int) $actuals->sum();
     }
 
+    /**
+     * Cabang dokumen baru: operator memakai cabangnya, manager memilih salah satu cabang yang dipegangnya.
+     *
+     * @param  array<string, mixed>  $data
+     */
+    private static function creationBranch(User $user, array $data): Branch
+    {
+        abort_unless($user->isOperator() || $user->isManager(), 403);
+        $branch = $user->isManager() ? Branch::find($data['branch_id'] ?? null) : $user->primaryBranch();
+        abort_unless($branch && $user->canAccessBranch($branch->id), 403);
+
+        return $branch;
+    }
+
+    /**
+     * Dokumen yang dibuat (atau diedit ulang) manager langsung berstatus approve manager.
+     * Owner tetap perlu approve bila estimasi >= batas; di bawah batas status owner menjadi "Tidak perlu".
+     */
+    private static function autoApproveByManager(WorkOrder|PurchaseRequisition $doc, User $user): void
+    {
+        if ($user->isManager()) {
+            $doc->managerDecide($user, true, null);
+        }
+    }
+
+    /**
+     * Departemen harus milik cabang dokumen dan aktif. Departemen lama dokumen tetap boleh walau sudah nonaktif.
+     */
+    private static function assertDepartment(int $branchId, mixed $code, ?string $current = null): void
+    {
+        if (is_string($code) && $code === $current) {
+            return;
+        }
+
+        $exists = is_string($code) && Department::query()->active()
+            ->where('branch_id', $branchId)->where('code', $code)->exists();
+
+        if (! $exists) {
+            throw ValidationException::withMessages(['data.department' => 'Departemen tidak tersedia untuk cabang ini.']);
+        }
+    }
+
     // ------------------------------------------------------------------ Operational problem
 
     /**
@@ -154,8 +203,8 @@ class DocumentWorkflow
     {
         $data = self::scalar($data);
         abort_unless($user->isOperator() || $user->isManager(), 403);
-        $branch = $user->isManager() ? Branch::findOrFail($data['branch_id']) : $user->primaryBranch();
-        abort_unless($branch && $user->canAccessBranch($branch->id), 403);
+        $branch = self::creationBranch($user, $data);
+        self::assertDepartment($branch->id, $data['department'] ?? null);
 
         $op = DB::transaction(function () use ($user, $branch, $data): OperationalProblem {
             $op = new OperationalProblem(self::only($data, ['date', 'department', 'title', 'description']) + ['branch_id' => $branch->id]);
@@ -181,6 +230,7 @@ class DocumentWorkflow
     public static function updateOperationalProblem(OperationalProblem $op, User $user, array $data): void
     {
         abort_unless($op->canEdit($user), 403, 'Laporan ini sudah tidak bisa diedit.');
+        self::assertDepartment($op->branch_id, $data['department'] ?? $op->department, $op->department);
         $op->fill(self::only($data, ['date', 'department', 'title', 'description']));
         $old = array_intersect_key($op->getOriginal(), $op->getDirty());
         $new = $op->getDirty();
@@ -283,6 +333,9 @@ class DocumentWorkflow
             }
             $doc->updated_by = $user->id;
             $doc->save();
+            if ($reset) {
+                self::autoApproveByManager($doc, $user);
+            }
             if ($doc instanceof PurchaseRequisition && ($itemsChanged || $actualChanged)) {
                 $doc->items()->delete();
                 $doc->items()->createMany($newItems);
@@ -292,8 +345,9 @@ class DocumentWorkflow
             }
         });
 
+        $resetNote = $user->isManager() ? 'Approval direset, otomatis approve manager' : 'Approval direset ke Waiting approval';
         ActivityLog::record('update', self::module($doc), $doc,
-            ($reset ? 'Approval direset ke Waiting approval' : 'Tanpa reset approval').self::photoNote($photoResult), $old, $new);
+            ($reset ? $resetNote : 'Tanpa reset approval').self::photoNote($photoResult), $old, $new);
 
         return $reset;
     }

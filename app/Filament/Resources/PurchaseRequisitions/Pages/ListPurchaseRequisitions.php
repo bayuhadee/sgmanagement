@@ -33,7 +33,7 @@ class ListPurchaseRequisitions extends ListRecords
         $rows = [];
         foreach ($this->getFilteredSortedTableQuery()->with(['branch', 'items', 'creator'])->get() as $p) {
             foreach ($p->items as $it) {
-                $rows[] = [$p->number, $p->date->format('Y-m-d'), $p->branch->name, $p->departmentEnum()->label(),
+                $rows[] = [$p->number, $p->date->format('Y-m-d'), $p->branch->name, $p->departmentName(),
                     $it->item, (float) $it->qty, $it->unit, $it->estimated_cost, $it->actual_cost, $p->total_estimated, $p->total_actual,
                     $p->manager_status->label(), $p->manager_note, $p->owner_status->label(), $p->owner_note,
                     $p->purchaseLabel()[0], $p->creator?->name, $p->cancel_reason];

@@ -21,7 +21,7 @@ class PendingPurchases extends TableWidget
     {
         return $table
             ->heading('PR tertunda paling lama')
-            ->query(fn (): Builder => PurchaseRequisition::query()->with('branch')->whereIn('branch_id', $this->branchIds())->active()
+            ->query(fn (): Builder => PurchaseRequisition::visibleTo(auth()->user())->with('branch')->whereIn('branch_id', $this->branchIds())->active()
                 ->where(fn ($q) => $q->where('manager_status', 'waiting')
                     ->orWhere(fn ($q) => $q->where('manager_status', 'approve')->where('owner_status', 'waiting'))
                     ->orWhere('purchase_status', 'belum_dibeli'))

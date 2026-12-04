@@ -15,12 +15,12 @@ class ActivityLog extends Model
     public const ACTIONS = [
         'login' => 'Login', 'logout' => 'Logout', 'create' => 'Tambah', 'update' => 'Ubah',
         'deactivate' => 'Nonaktifkan', 'cancel' => 'Batalkan', 'approve' => 'Approve', 'reject' => 'Reject',
-        'unlock' => 'Buka kunci', 'follow_up' => 'Follow up', 'status' => 'Ubah status',
+        'unlock' => 'Buka kunci', 'follow_up' => 'Follow up', 'status' => 'Ubah status', 'delete' => 'Hapus',
     ];
 
     public const MODULES = [
         'auth' => 'Sistem', 'wo' => 'Work order', 'pr' => 'Purchase requisition', 'op' => 'Operational problem',
-        'sales' => 'Penjualan', 'user' => 'User', 'branch' => 'Cabang', 'setting' => 'Setting', 'review' => 'Google review',
+        'sales' => 'Penjualan', 'user' => 'User', 'branch' => 'Cabang', 'department' => 'Departemen', 'setting' => 'Setting', 'review' => 'Google review',
     ];
 
     protected function casts(): array
@@ -41,7 +41,7 @@ class ActivityLog extends Model
     public function badge(): string
     {
         return match ($this->action) {
-            'create' => 'ba', 'update', 'status' => 'bp', 'deactivate', 'cancel', 'reject' => 'br',
+            'create' => 'ba', 'update', 'status' => 'bp', 'deactivate', 'cancel', 'reject', 'delete' => 'br',
             'approve', 'follow_up' => 'ba', 'unlock' => 'bo', default => 'bn',
         };
     }

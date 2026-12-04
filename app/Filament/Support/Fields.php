@@ -3,6 +3,7 @@
 namespace App\Filament\Support;
 
 use App\Models\ActivityLog;
+use App\Models\Department;
 use App\Services\PhotoService;
 use Filament\Forms\Components\DatePicker;
 use Filament\Forms\Components\FileUpload;
@@ -12,6 +13,8 @@ use Filament\Infolists\Components\ImageEntry;
 use Filament\Infolists\Components\RepeatableEntry;
 use Filament\Infolists\Components\TextEntry;
 use Filament\Schemas\Components\Section;
+use Filament\Schemas\Components\Utilities\Get;
+use Filament\Schemas\Components\Utilities\Set;
 use Filament\Support\RawJs;
 use Filament\Tables\Filters\Filter;
 use Filament\Tables\Filters\SelectFilter;
@@ -95,6 +98,14 @@ class Fields
             ->label('Cabang')
             ->options(fn (): array => auth()->user()->accessibleBranches()->mapWithKeys(fn ($b) => [$b->id => $b->label()])->all())
             ->visible(fn (): bool => ! auth()->user()->isOperator());
+    }
+
+    /** Filter departemen berdasarkan kode, dari semua cabang yang boleh diakses user. */
+    public static function departmentFilter(): SelectFilter
+    {
+        return SelectFilter::make('department')
+            ->label('Departemen')
+            ->options(fn (): array => Department::filterOptions(auth()->user()->isOwner() ? null : auth()->user()->branchIds()));
     }
 
     public static function periodFilter(string $column = 'date'): Filter
@@ -188,13 +199,36 @@ class Fields
             ->collapsed();
     }
 
-    /** Select cabang untuk form (dipakai manager saat membuat OP). */
+    /** Select cabang untuk form (dipakai manager saat membuat OP). Mengganti cabang mengosongkan departemen. */
     public static function branchSelect(): Select
     {
         return Select::make('branch_id')
             ->label('Cabang')
             ->options(fn (): array => auth()->user()->accessibleBranches()->mapWithKeys(fn ($b) => [$b->id => $b->label()])->all())
             ->required()
-            ->native(false);
+            ->native(false)
+            ->live()
+            ->afterStateUpdated(fn (Set $set) => $set('department', null));
+    }
+
+    /**
+     * Select departemen untuk dokumen: hanya departemen aktif milik cabang dokumen.
+     * Cabang diambil dari dokumen (edit), field branch_id (manager membuat OP), atau cabang operator.
+     */
+    public static function departmentSelect(): Select
+    {
+        $branchId = fn (Get $get, ?Model $record): ?int => $record?->branch_id
+            ?? (filled($get('branch_id')) ? (int) $get('branch_id') : null)
+            ?? (auth()->user()->isOperator() ? auth()->user()->primaryBranch()?->id : null);
+
+        return Select::make('department')
+            ->label('Departemen')
+            ->options(fn (Get $get, ?Model $record): array => Department::optionsFor($branchId($get, $record), $record?->department))
+            ->native(false)
+            ->required()
+            ->helperText(fn (Get $get, ?Model $record): ?string => $branchId($get, $record) !== null
+                && Department::optionsFor($branchId($get, $record), $record?->department) === []
+                    ? 'Cabang ini belum punya departemen aktif. Minta owner menambahkannya di Pengaturan → Departemen.'
+                    : null);
     }
 }

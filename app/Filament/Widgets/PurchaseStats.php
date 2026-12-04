@@ -25,7 +25,7 @@ class PurchaseStats extends StatsOverviewWidget
 
     protected function getStats(): array
     {
-        $pr = PurchaseRequisition::whereIn('branch_id', $this->branchIds())->active()
+        $pr = PurchaseRequisition::visibleTo(auth()->user())->whereIn('branch_id', $this->branchIds())->active()
             ->whereBetween('date', [$this->monthStart(), $this->monthEnd()])->get();
         $url = PurchaseRequisitionResource::getUrl();
 

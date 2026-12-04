@@ -41,7 +41,7 @@ class PurchaseRequisitionInfolist
                                 TextEntry::make('date')->label('Tanggal')->date('d M Y'),
                                 TextEntry::make('branch.name')->label('Cabang'),
                                 TextEntry::make('department')->label('Departemen')
-                                    ->formatStateUsing(fn (PurchaseRequisition $record): string => $record->departmentEnum()->label()),
+                                    ->formatStateUsing(fn (PurchaseRequisition $record): string => $record->departmentName()),
                                 TextEntry::make('creator.name')->label('Dibuat oleh'),
                                 TextEntry::make('total_estimated')->label('Total estimasi')->formatStateUsing(fn ($state): string => rp($state))->weight('semibold'),
                                 TextEntry::make('total_actual')->label('Total aktual')->formatStateUsing(fn ($state): string => rp($state))->placeholder('–'),

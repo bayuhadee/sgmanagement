@@ -3,7 +3,7 @@
 @section('sheet')
 <table class="kv"><tbody>
   <tr><th>Tanggal</th><td>{{ tgl($doc->date, true) }}</td></tr>
-  <tr><th>Departemen</th><td>{{ $doc->departmentEnum()->label() }}</td></tr>
+  <tr><th>Departemen</th><td>{{ $doc->departmentName() }}</td></tr>
   <tr><th>Dilaporkan oleh</th><td>{{ $doc->creator?->name }}</td></tr>
   <tr><th>Judul masalah</th><td>{{ $doc->title }}</td></tr>
   <tr><th>Deskripsi</th><td>{!! nl2br(e($doc->description)) !!}</td></tr>
