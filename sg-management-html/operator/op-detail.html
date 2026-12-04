@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Detail operational problem · SG Management</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<div class="app">
+  <aside class="side">
+    <div class="brand"><div class="logo">SG</div><div><b>SG Management</b><span>Operator</span></div></div>
+    <nav aria-label="Menu utama">
+      <p class="nav-h">Menu</p>
+      <a href="dashboard.html">Dashboard</a>
+      <a href="wo-list.html">Work Order</a>
+      <a href="pr-list.html">Purchase Requisition</a>
+      <a href="penjualan.html">Penjualan</a>
+      <a href="op-list.html" aria-current="page">Operational Problem</a>
+      <a href="google-review.html">Google Review</a>
+      
+    </nav>
+    <div class="who"><b>Andi Pratama</b><span>Operator · Sendok Garpu Warung</span><a class="logout" href="../index.html">Keluar</a></div>
+  </aside>
+  <main class="main">
+    <div class="ph">
+      <div><a class="back" href="op-list.html">← Kembali ke list</a><h1>Musik area bar terlalu kencang</h1><p>OP/SGW/BAR/2026/11/0007 · Sendok Garpu Warung · BAR · 27 Nov 2026 · Andi Pratama</p></div>
+      <div class="actions"><a class="btn" href="op-print.html" >Cetak PDF</a></div>
+    </div>
+    <div class="split">
+      <div class="wide">
+        <section class="card">
+          <dl class="info">
+            <div><dt>Status manager</dt><dd><span class="badge bw" id="b-mgr">Waiting approval</span></dd></div>
+            <div><dt>Urgensi</dt><dd><span class="badge bn" id="b-urg">Belum diisi</span></dd></div>
+            <div><dt>Status owner</dt><dd><span class="badge bn" id="b-own">Belum terkirim</span></dd></div>
+            <div><dt>Catatan manager</dt><dd>–</dd></div>
+            <div class="full"><dt>Deskripsi masalah</dt><dd>Beberapa tamu di area bar mengeluh volume musik terlalu kencang setelah jam 20.00, sulit ngobrol. DJ tamu tidak mau menurunkan volume tanpa izin manager.</dd></div>
+          </dl>
+        </section>
+        <section class="card stack"><h2>Foto (1)</h2><div class="gallery"><div class="ph-img">Foto area bar</div></div></section>
+      </div>
+      <aside class="card stack narrow">
+        <h2>Status laporan</h2>
+        <p class="note">Menunggu approval manager. Laporan masih bisa diedit sampai manager approve. Setelah approve atau reject, laporan terkunci.</p>
+        <a class="btn" href="op-form.html">Edit laporan</a>
+      </aside>
+    </div>
+  </main>
+</div>
+<script src="../assets/app.js"></script>
+</body>
+</html>

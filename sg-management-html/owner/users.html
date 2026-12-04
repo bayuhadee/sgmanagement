@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kelola user · SG Management</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<div class="app">
+  <aside class="side">
+    <div class="brand"><div class="logo">SG</div><div><b>SG Management</b><span>Owner</span></div></div>
+    <nav aria-label="Menu utama">
+      <p class="nav-h">Menu</p>
+      <a href="dashboard.html">Dashboard</a>
+      <a href="wo-list.html">Work Order</a>
+      <a href="pr-list.html">Purchase Requisition</a>
+      <a href="penjualan.html">Penjualan</a>
+      <a href="op-list.html">Operational Problem</a>
+      <a href="google-review.html">Google Review</a>
+      <p class="nav-h">Pengaturan</p>
+      <a href="users.html" aria-current="page">Kelola user</a>
+      <a href="branches.html">Kelola cabang</a>
+      <a href="settings.html">Setting approval</a>
+      <a href="logs.html">Log aktivitas</a>
+    </nav>
+    <div class="who"><b>Budi Santoso</b><span>Owner · Semua cabang</span><a class="logout" href="../index.html">Keluar</a></div>
+  </aside>
+  <main class="main">
+    <div class="ph">
+      <div><h1>Kelola user</h1><p>Tambah, ubah dan nonaktifkan operator dan manager.</p></div>
+      <div class="actions"><a class="btn primary" href="#user-form" >+ Tambah user</a></div>
+    </div>
+    <div class="split">
+      <div class="wide">
+    <div class="card flush">
+      <table>
+        <thead><tr><th>Nama</th><th>Username</th><th>Role</th><th>Akses cabang</th><th>Status</th><th>Aksi</th></tr></thead>
+        <tbody>
+<tr><td><b>Rina Wulandari</b></td><td class="muted">rina.mgr</td><td><span class="badge bv">Manager</span></td><td>SGW, NGR</td><td><span class="badge ba">Aktif</span></td><td class="r"><a class="btn sm outline" href="#user-form">Edit</a></td></tr>
+<tr><td><b>Kadek Arya</b></td><td class="muted">kadek.mgr</td><td><span class="badge bv">Manager</span></td><td>KSK</td><td><span class="badge ba">Aktif</span></td><td class="r"><a class="btn sm outline" href="#user-form">Edit</a></td></tr>
+<tr><td><b>Lina Hartono</b></td><td class="muted">lina.mgr</td><td><span class="badge bv">Manager</span></td><td>SGB, GGN, SCK, SCT</td><td><span class="badge ba">Aktif</span></td><td class="r"><a class="btn sm outline" href="#user-form">Edit</a></td></tr>
+<tr><td><b>Andi Pratama</b></td><td class="muted">andi.sgw</td><td><span class="badge bp">Operator</span></td><td>SGW</td><td><span class="badge ba">Aktif</span></td><td class="r"><a class="btn sm outline" href="#user-form">Edit</a></td></tr>
+<tr><td><b>Dewi Lestari</b></td><td class="muted">dewi.sgw</td><td><span class="badge bp">Operator</span></td><td>SGW</td><td><span class="badge ba">Aktif</span></td><td class="r"><a class="btn sm outline" href="#user-form">Edit</a></td></tr>
+<tr><td><b>Sari Rahma</b></td><td class="muted">sari.ngr</td><td><span class="badge bp">Operator</span></td><td>NGR</td><td><span class="badge ba">Aktif</span></td><td class="r"><a class="btn sm outline" href="#user-form">Edit</a></td></tr>
+<tr><td><b>Made Wirawan</b></td><td class="muted">made.ksk</td><td><span class="badge bp">Operator</span></td><td>KSK</td><td><span class="badge ba">Aktif</span></td><td class="r"><a class="btn sm outline" href="#user-form">Edit</a></td></tr>
+<tr><td><b>Putri Ayu</b></td><td class="muted">putri.sgb</td><td><span class="badge bp">Operator</span></td><td>SGB</td><td><span class="badge ba">Aktif</span></td><td class="r"><a class="btn sm outline" href="#user-form">Edit</a></td></tr>
+<tr><td><b>Rizky Ramadhan</b></td><td class="muted">rizky.ggn</td><td><span class="badge bp">Operator</span></td><td>GGN</td><td><span class="badge ba">Aktif</span></td><td class="r"><a class="btn sm outline" href="#user-form">Edit</a></td></tr>
+<tr><td><b>Hendra Gunawan</b></td><td class="muted">hendra.sck</td><td><span class="badge bp">Operator</span></td><td>SCK</td><td><span class="badge ba">Aktif</span></td><td class="r"><a class="btn sm outline" href="#user-form">Edit</a></td></tr>
+<tr><td><b>Yuni Kartika</b></td><td class="muted">yuni.sct</td><td><span class="badge bp">Operator</span></td><td>SCT</td><td><span class="badge ba">Aktif</span></td><td class="r"><a class="btn sm outline" href="#user-form">Edit</a></td></tr>
+<tr><td><b>Joko Susilo</b></td><td class="muted">joko.ngr</td><td><span class="badge bp">Operator</span></td><td>NGR</td><td><span class="badge bn">Nonaktif</span></td><td class="r"><a class="btn sm outline" href="#user-form">Edit</a></td></tr>
+        </tbody>
+      </table>
+    </div>
+      </div>
+      <form class="card accent stack narrow" id="user-form" onsubmit="return false">
+        <h2>Edit user</h2>
+        <label class="field">Nama<input class="in" type="text" value="Rina Wulandari" ></label>
+        <label class="field">Username<input class="in" type="text" value="rina.mgr" ></label>
+        <label class="field">Password baru<input class="in" type="password" placeholder="Kosongkan jika tidak diubah" autocomplete="new-password"></label>
+        <label class="field">Role<select class="in" ><option>Operator</option><option selected>Manager</option></select></label>
+        <fieldset><legend>Akses cabang</legend><label class="check"><input type="checkbox" checked> SGW · Sendok Garpu Warung</label><label class="check"><input type="checkbox" checked> NGR · Ngaliir Resto</label><label class="check"><input type="checkbox"> KSK · Kosakota Denpasar</label><label class="check"><input type="checkbox"> SGB · SG Bakery</label><label class="check"><input type="checkbox"> GGN · Gigit Nastar</label><label class="check"><input type="checkbox"> SCK · SG Central Kitchen</label><label class="check"><input type="checkbox"> SCT · SG Catering</label><p class="note">Operator: pilih 1 cabang. Manager: boleh lebih dari 1.</p></fieldset>
+        <label class="check"><input type="checkbox" checked> <b>Akun aktif</b></label>
+        <div class="btn-row"><a class="btn block" href="users.html">Batal</a><button type="button" class="btn primary block" data-toast="User disimpan">Simpan</button></div>
+      </form>
+    </div>
+  </main>
+</div>
+<script src="../assets/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Operational problem · SG Management</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<div class="app">
+  <aside class="side">
+    <div class="brand"><div class="logo">SG</div><div><b>SG Management</b><span>Owner</span></div></div>
+    <nav aria-label="Menu utama">
+      <p class="nav-h">Menu</p>
+      <a href="dashboard.html">Dashboard</a>
+      <a href="wo-list.html">Work Order</a>
+      <a href="pr-list.html">Purchase Requisition</a>
+      <a href="penjualan.html">Penjualan</a>
+      <a href="op-list.html" aria-current="page">Operational Problem</a>
+      <a href="google-review.html">Google Review</a>
+      <p class="nav-h">Pengaturan</p>
+      <a href="users.html">Kelola user</a>
+      <a href="branches.html">Kelola cabang</a>
+      <a href="settings.html">Setting approval</a>
+      <a href="logs.html">Log aktivitas</a>
+    </nav>
+    <div class="who"><b>Budi Santoso</b><span>Owner · Semua cabang</span><a class="logout" href="../index.html">Keluar</a></div>
+  </aside>
+  <main class="main">
+    <div class="ph">
+      <div><h1>Operational problem</h1><p>Hanya laporan yang sudah di-approve manager. Urut: urgensi tinggi, lalu tanggal terlama.</p></div>
+      
+    </div>
+    <form class="filters" onsubmit="return false">
+      <label class="field">Cabang<select class="in" ><option>Semua cabang</option><option>SGW · Sendok Garpu Warung</option><option>NGR · Ngaliir Resto</option><option>KSK · Kosakota Denpasar</option><option>SGB · SG Bakery</option><option>GGN · Gigit Nastar</option><option>SCK · SG Central Kitchen</option><option>SCT · SG Catering</option></select></label>
+      <label class="field">Dari tanggal<input class="in" type="date" value="2026-11-01" ></label>
+      <label class="field">Sampai tanggal<input class="in" type="date" value="2026-11-30" ></label>
+      <label class="field">Status<select class="in" ><option>Semua</option><option>Waiting follow up</option><option>Follow up</option></select></label>
+      <label class="field">Urgensi<select class="in" ><option>Semua</option><option>Tinggi</option><option>Sedang</option><option>Rendah</option></select></label>
+      <button type="button" class="btn soft" data-toast="Filter diterapkan (prototipe)">Terapkan filter</button>
+    </form>
+    <div class="card flush">
+      <table>
+        <thead><tr><th>Urgensi</th><th>No</th><th>Tanggal</th><th>Cabang</th><th>Dept</th><th>Judul masalah</th><th>Status owner</th><th></th></tr></thead>
+        <tbody>
+<tr><td><span class="badge br">Tinggi</span></td><td><a class="no" href="op-detail.html">OP/KSK/BAR/2026/11/0002</a></td><td>9 Nov 2026</td><td>KSK</td><td>BAR</td><td class="trunc">Komplain tamu: minuman terlalu lama</td><td><span class="badge ba">Follow up</span></td><td><a href="op-print.html">Cetak</a></td></tr>
+<tr><td><span class="badge br">Tinggi</span></td><td><a class="no" href="op-detail.html">OP/NGR/KIT/2026/11/0004</a></td><td>18 Nov 2026</td><td>NGR</td><td>Kitchen</td><td class="trunc">Supplier ayam telat 3 hari berturut-turut</td><td><span class="badge bw">Waiting follow up</span></td><td><a href="op-print.html">Cetak</a></td></tr>
+<tr><td><span class="badge br">Tinggi</span></td><td><a class="no" href="op-detail.html">OP/SGW/SRV/2026/11/0006</a></td><td>24 Nov 2026</td><td>SGW</td><td>Service</td><td class="trunc">Kekurangan 2 waiter shift malam</td><td><span class="badge bw">Waiting follow up</span></td><td><a href="op-print.html">Cetak</a></td></tr>
+<tr><td><span class="badge bo">Sedang</span></td><td><a class="no" href="op-detail.html">OP/SGW/KIT/2026/11/0005</a></td><td>20 Nov 2026</td><td>SGW</td><td>Kitchen</td><td class="trunc">Gas LPG sering habis sebelum jadwal</td><td><span class="badge bw">Waiting follow up</span></td><td><a href="op-print.html">Cetak</a></td></tr>
+<tr><td><span class="badge bo">Sedang</span></td><td><a class="no" href="op-detail.html">OP/SCT/OTH/2026/11/0003</a></td><td>26 Nov 2026</td><td>SCT</td><td>Other</td><td class="trunc">Mobil box pengantaran kurang 1 unit</td><td><span class="badge bw">Waiting follow up</span></td><td><a href="op-print.html">Cetak</a></td></tr>
+<tr><td><span class="badge bn">Rendah</span></td><td><a class="no" href="op-detail.html">OP/SGB/SRV/2026/11/0003</a></td><td>15 Nov 2026</td><td>SGB</td><td>Service</td><td class="trunc">Display kue kurang pencahayaan</td><td><span class="badge ba">Follow up</span></td><td><a href="op-print.html">Cetak</a></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </main>
+</div>
+<script src="../assets/app.js"></script>
+</body>
+</html>

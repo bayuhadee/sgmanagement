@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Detail purchase requisition · SG Management</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<div class="app">
+  <aside class="side">
+    <div class="brand"><div class="logo">SG</div><div><b>SG Management</b><span>Owner</span></div></div>
+    <nav aria-label="Menu utama">
+      <p class="nav-h">Menu</p>
+      <a href="dashboard.html">Dashboard</a>
+      <a href="wo-list.html">Work Order</a>
+      <a href="pr-list.html" aria-current="page">Purchase Requisition</a>
+      <a href="penjualan.html">Penjualan</a>
+      <a href="op-list.html">Operational Problem</a>
+      <a href="google-review.html">Google Review</a>
+      <p class="nav-h">Pengaturan</p>
+      <a href="users.html">Kelola user</a>
+      <a href="branches.html">Kelola cabang</a>
+      <a href="settings.html">Setting approval</a>
+      <a href="logs.html">Log aktivitas</a>
+    </nav>
+    <div class="who"><b>Budi Santoso</b><span>Owner · Semua cabang</span><a class="logout" href="../index.html">Keluar</a></div>
+  </aside>
+  <main class="main">
+    <div class="ph">
+      <div><a class="back" href="pr-list.html">← Kembali ke list PR</a><h1>PR/SCK/KIT/2026/11/0002</h1><p>SG Central Kitchen · Kitchen · 12 Nov 2026 · dibuat Hendra Gunawan</p></div>
+      <div class="actions"><a class="btn" href="pr-print.html" >Cetak PDF</a></div>
+    </div>
+    <div class="split">
+      <div class="wide">
+        <section class="card">
+          <dl class="info">
+            <div><dt>Status manager</dt><dd><span class="badge ba" id="b-mgr">Approve</span></dd></div>
+            <div><dt>Status owner</dt><dd><span class="badge bw" id="b-own">Waiting approval</span></dd></div>
+            <div><dt>Status pembelian</dt><dd><span class="badge bw" id="b-buy">Waiting approval</span></dd></div>
+            <div><dt>Catatan manager</dt><dd>Perlengkapan untuk tambahan kapasitas produksi katering.</dd></div>
+            <div><dt>Deskripsi owner</dt><dd>–</dd></div>
+          </dl>
+        </section>
+        <section class="card flush"><table><thead><tr><th>#</th><th>Item</th><th class="r">Qty</th><th>Unit</th><th class="r">Estimasi total</th><th class="r">Harga aktual</th></tr></thead>
+          <tbody><tr><td>1</td><td>Panci stock 40 L</td><td class="r">2</td><td>pcs</td><td class="r">Rp 1.900.000</td><td class="r">–</td></tr><tr><td>2</td><td>Wajan besi</td><td class="r">3</td><td>pcs</td><td class="r">Rp 750.000</td><td class="r">–</td></tr><tr><td>3</td><td>Spatula stainless</td><td class="r">6</td><td>pcs</td><td class="r">Rp 270.000</td><td class="r">–</td></tr><tr><td>4</td><td>Saringan besar</td><td class="r">4</td><td>pcs</td><td class="r">Rp 320.000</td><td class="r">–</td></tr><tr><td>5</td><td>Talenan besar</td><td class="r">4</td><td>pcs</td><td class="r">Rp 560.000</td><td class="r">–</td></tr><tr><td>6</td><td>Container GN 1/1</td><td class="r">10</td><td>pcs</td><td class="r">Rp 500.000</td><td class="r">–</td></tr></tbody><tfoot><tr><td colspan="4" class="r">Total</td><td class="r">Rp 4.300.000</td><td class="r">–</td></tr></tfoot></table></section>
+        <section class="card stack"><h2>Foto barang dan nota (2)</h2><div class="gallery"><div class="ph-img">Penawaran supplier</div><div class="ph-img">Foto peralatan lama</div></div></section>
+      </div>
+      <aside class="card accent stack narrow">
+        <h2>Approval owner</h2>
+        <p class="note">Total estimasi Rp 4.300.000 melewati batas PR Rp 500.000.</p>
+        <label class="field">Deskripsi owner<textarea class="in" rows="4" placeholder="Wajib diisi jika reject"></textarea></label>
+        <div class="btn-row"><button type="button" class="btn ok block" data-badge="#b-own|Approve|ba;#b-buy|Belum dibeli|bp" data-toast="PR di-approve">Approve</button><button type="button" class="btn danger block" data-badge="#b-own|Reject|br" data-toast="PR di-reject">Reject</button></div>
+      </aside>
+    </div>
+  </main>
+</div>
+<script src="../assets/app.js"></script>
+</body>
+</html>

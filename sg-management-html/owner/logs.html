@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Log aktivitas · SG Management</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<div class="app">
+  <aside class="side">
+    <div class="brand"><div class="logo">SG</div><div><b>SG Management</b><span>Owner</span></div></div>
+    <nav aria-label="Menu utama">
+      <p class="nav-h">Menu</p>
+      <a href="dashboard.html">Dashboard</a>
+      <a href="wo-list.html">Work Order</a>
+      <a href="pr-list.html">Purchase Requisition</a>
+      <a href="penjualan.html">Penjualan</a>
+      <a href="op-list.html">Operational Problem</a>
+      <a href="google-review.html">Google Review</a>
+      <p class="nav-h">Pengaturan</p>
+      <a href="users.html">Kelola user</a>
+      <a href="branches.html">Kelola cabang</a>
+      <a href="settings.html">Setting approval</a>
+      <a href="logs.html" aria-current="page">Log aktivitas</a>
+    </nav>
+    <div class="who"><b>Budi Santoso</b><span>Owner · Semua cabang</span><a class="logout" href="../index.html">Keluar</a></div>
+  </aside>
+  <main class="main">
+    <div class="ph">
+      <div><h1>Log aktivitas</h1><p>Login, tambah, ubah dan nonaktifkan data. Log tidak bisa diedit atau dihapus.</p></div>
+      
+    </div>
+    <form class="filters" onsubmit="return false">
+      <label class="field">User<select class="in" ><option>Semua user</option><option>Rina Wulandari</option><option>Kadek Arya</option><option>Lina Hartono</option><option>Andi Pratama</option><option>Dewi Lestari</option><option>Sari Rahma</option><option>Made Wirawan</option><option>Putri Ayu</option><option>Rizky Ramadhan</option><option>Hendra Gunawan</option><option>Yuni Kartika</option><option>Joko Susilo</option><option>Budi Santoso</option></select></label>
+      <label class="field">Aksi<select class="in" ><option>Semua</option><option>Login</option><option>Tambah</option><option>Ubah</option><option>Nonaktifkan</option></select></label>
+      <label class="field">Modul<select class="in" ><option>Semua</option><option>Work order</option><option>Purchase requisition</option><option>Penjualan</option><option>Operational problem</option><option>User</option><option>Cabang</option><option>Setting</option></select></label>
+      <label class="field">Tanggal<input class="in" type="date" value="2026-11-30" ></label>
+      <button type="button" class="btn soft" data-toast="Filter diterapkan (prototipe)">Terapkan filter</button>
+    </form>
+    <div class="card flush">
+      <table>
+        <thead><tr><th>Waktu</th><th>User</th><th>Aksi</th><th>Modul / data</th><th>Perubahan</th><th>IP</th></tr></thead>
+        <tbody>
+<tr><td class="muted">30 Nov 09:20</td><td><b>Budi Santoso</b></td><td><span class="badge bp">Ubah</span></td><td>Penjualan · SGW 20 Nov</td><td class="wrap" style="font-size:13px">Buka kunci edit s/d 1 Des 09:15</td><td class="muted" style="font-family:ui-monospace,monospace;font-size:12px">10.0.1.12</td></tr>
+<tr><td class="muted">30 Nov 08:45</td><td><b>Rina Wulandari</b></td><td><span class="badge bp">Ubah</span></td><td>OP/SGW/KIT/2026/11/0005</td><td class="wrap" style="font-size:13px">manager_status: waiting → approve · urgency: → medium</td><td class="muted" style="font-family:ui-monospace,monospace;font-size:12px">10.0.2.40</td></tr>
+<tr><td class="muted">30 Nov 08:31</td><td><b>Andi Pratama</b></td><td><span class="badge bp">Ubah</span></td><td>WO/SGW/KIT/2026/11/0008</td><td class="wrap" style="font-size:13px">actual_cost: 0 → 860.000 · approval reset ke waiting</td><td class="muted" style="font-family:ui-monospace,monospace;font-size:12px">10.0.2.31</td></tr>
+<tr><td class="muted">30 Nov 08:10</td><td><b>Hendra Gunawan</b></td><td><span class="badge ba">Tambah</span></td><td>PR/SCK/KIT/2026/11/0003</td><td class="wrap" style="font-size:13px">PR baru dibuat</td><td class="muted" style="font-family:ui-monospace,monospace;font-size:12px">10.0.7.22</td></tr>
+<tr><td class="muted">30 Nov 07:58</td><td><b>Budi Santoso</b></td><td><span class="badge br">Nonaktifkan</span></td><td>User · Joko Susilo</td><td class="wrap" style="font-size:13px">is_active: true → false</td><td class="muted" style="font-family:ui-monospace,monospace;font-size:12px">10.0.1.12</td></tr>
+<tr><td class="muted">30 Nov 07:40</td><td><b>Budi Santoso</b></td><td><span class="badge ba">Tambah</span></td><td>Cabang · SCT SG Catering</td><td class="wrap" style="font-size:13px">Cabang baru dibuat</td><td class="muted" style="font-family:ui-monospace,monospace;font-size:12px">10.0.1.12</td></tr>
+<tr><td class="muted">30 Nov 07:15</td><td><b>Andi Pratama</b></td><td><span class="badge bn">Login</span></td><td>Sistem</td><td class="wrap" style="font-size:13px">Login berhasil</td><td class="muted" style="font-family:ui-monospace,monospace;font-size:12px">10.0.2.31</td></tr>
+<tr><td class="muted">30 Nov 07:02</td><td><b>Rina Wulandari</b></td><td><span class="badge bn">Login</span></td><td>Sistem</td><td class="wrap" style="font-size:13px">Login berhasil</td><td class="muted" style="font-family:ui-monospace,monospace;font-size:12px">10.0.2.40</td></tr>
+<tr><td class="muted">30 Nov 06:55</td><td><b>Budi Santoso</b></td><td><span class="badge bn">Login</span></td><td>Sistem</td><td class="wrap" style="font-size:13px">Login berhasil</td><td class="muted" style="font-family:ui-monospace,monospace;font-size:12px">10.0.1.12</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </main>
+</div>
+<script src="../assets/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Penjualan · SG Management</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<div class="app">
+  <aside class="side">
+    <div class="brand"><div class="logo">SG</div><div><b>SG Management</b><span>Manager</span></div></div>
+    <nav aria-label="Menu utama">
+      <p class="nav-h">Menu</p>
+      <a href="dashboard.html">Dashboard</a>
+      <a href="wo-list.html">Work Order</a>
+      <a href="pr-list.html">Purchase Requisition</a>
+      <a href="penjualan.html" aria-current="page">Penjualan</a>
+      <a href="op-list.html">Operational Problem</a>
+      <a href="google-review.html">Google Review</a>
+      
+    </nav>
+    <div class="who"><b>Rina Wulandari</b><span>Manager · SGW, NGR</span><a class="logout" href="../index.html">Keluar</a></div>
+  </aside>
+  <main class="main">
+    <div class="ph">
+      <div><h1>Penjualan</h1><p>Lihat saja. Hanya cabang akses manager.</p></div>
+      <div class="actions"><button type="button" class="btn" data-toast="File Excel diunduh (prototipe)">Export Excel</button></div>
+    </div>
+    <form class="filters" onsubmit="return false">
+      <label class="field">Cabang<select class="in" ><option>Semua cabang akses</option><option>SGW · Sendok Garpu Warung</option><option>NGR · Ngaliir Resto</option></select></label>
+      <label class="field">Dari tanggal<input class="in" type="date" value="2026-11-01" ></label>
+      <label class="field">Sampai tanggal<input class="in" type="date" value="2026-11-30" ></label>
+      <button type="button" class="btn soft" data-toast="Filter diterapkan (prototipe)">Terapkan filter</button>
+    </form>
+    <div class="stats"><div class="stat dark"><p class="l">Total cabang akses</p><p class="v">Rp 581.350.000</p></div><div class="stat"><p class="l">SGW · Sendok Garpu Warung</p><p class="v">Rp 312.450.000</p></div><div class="stat"><p class="l">NGR · Ngaliir Resto</p><p class="v">Rp 268.900.000</p></div></div>
+    <div class="card flush">
+      <table>
+        <thead><tr><th>Tanggal</th><th>Cabang</th><th class="r">Total penjualan</th><th>Catatan</th><th>Diinput oleh</th><th class="r">Kunci edit</th></tr></thead>
+        <tbody>
+<tr><td><b>29 Nov 2026</b></td><td>SGW</td><td class="num">–</td><td class="trunc muted">–</td><td>–</td><td class="r"><span class="badge bw">Belum diinput</span></td></tr>
+<tr><td><b>29 Nov 2026</b></td><td>NGR</td><td class="num">Rp 8.810.000</td><td class="trunc muted">–</td><td>Sari (operator)</td><td class="r"><span class="muted">Masih dalam 7 hari</span></td></tr>
+<tr><td><b>28 Nov 2026</b></td><td>SGW</td><td class="num">Rp 14.820.000</td><td class="trunc muted">Weekend, ada event live music</td><td>Andi (operator)</td><td class="r"><span class="muted">Masih dalam 7 hari</span></td></tr>
+<tr><td><b>28 Nov 2026</b></td><td>NGR</td><td class="num">Rp 9.740.000</td><td class="trunc muted">–</td><td>Sari (operator)</td><td class="r"><span class="muted">Masih dalam 7 hari</span></td></tr>
+<tr><td><b>21 Nov 2026</b></td><td>SGW</td><td class="num">Rp 14.110.000</td><td class="trunc muted">Weekend</td><td>Andi (operator)</td><td class="r"><span class="muted">Terkunci (hanya owner bisa buka)</span></td></tr>
+<tr><td><b>21 Nov 2026</b></td><td>NGR</td><td class="num">Rp 7.880.000</td><td class="trunc muted">–</td><td>Sari (operator)</td><td class="r"><span class="muted">Terkunci (hanya owner bisa buka)</span></td></tr>
+<tr><td><b>20 Nov 2026</b></td><td>SGW</td><td class="num">Rp 10.020.000</td><td class="trunc muted">–</td><td>Andi (operator)</td><td class="r"><span class="muted">Terkunci (hanya owner bisa buka)</span></td></tr>
+<tr><td><b>20 Nov 2026</b></td><td>NGR</td><td class="num">Rp 8.810.000</td><td class="trunc muted">–</td><td>Sari (operator)</td><td class="r"><span class="muted">Terkunci (hanya owner bisa buka)</span></td></tr>
+<tr><td><b>19 Nov 2026</b></td><td>SGW</td><td class="num">Rp 9.510.000</td><td class="trunc muted">–</td><td>Andi (operator)</td><td class="r"><span class="muted">Terkunci (hanya owner bisa buka)</span></td></tr>
+<tr><td><b>19 Nov 2026</b></td><td>NGR</td><td class="num">Rp 9.740.000</td><td class="trunc muted">–</td><td>Sari (operator)</td><td class="r"><span class="muted">Terkunci (hanya owner bisa buka)</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </main>
+</div>
+<script src="../assets/app.js"></script>
+</body>
+</html>

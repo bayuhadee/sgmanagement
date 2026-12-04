@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Penjualan harian · SG Management</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<div class="app">
+  <aside class="side">
+    <div class="brand"><div class="logo">SG</div><div><b>SG Management</b><span>Operator</span></div></div>
+    <nav aria-label="Menu utama">
+      <p class="nav-h">Menu</p>
+      <a href="dashboard.html">Dashboard</a>
+      <a href="wo-list.html">Work Order</a>
+      <a href="pr-list.html">Purchase Requisition</a>
+      <a href="penjualan.html" aria-current="page">Penjualan</a>
+      <a href="op-list.html">Operational Problem</a>
+      <a href="google-review.html">Google Review</a>
+      
+    </nav>
+    <div class="who"><b>Andi Pratama</b><span>Operator · Sendok Garpu Warung</span><a class="logout" href="../index.html">Keluar</a></div>
+  </aside>
+  <main class="main">
+    <div class="ph">
+      <div><h1>Penjualan harian</h1><p>Sendok Garpu Warung · 1 tanggal = 1 data</p></div>
+      <div class="actions"><form class="actions" onsubmit="return false"><label class="field">Bulan<input class="in" type="month" value="2026-11" ></label></form><button type="button" class="btn" data-toast="File Excel diunduh (prototipe)">Export Excel</button></div>
+    </div>
+    <div class="stats"><div class="stat"><p class="l">Total November</p><p class="v">Rp 312.450.000</p></div><div class="stat"><p class="l">Rata-rata harian</p><p class="v">Rp 11.159.000</p></div><div class="stat"><p class="l">Belum diinput</p><p class="v"><span style="color:#92400E">1 hari</span></p></div></div>
+    <section class="card accent stack" id="s-form">
+      <h2 id="s-title">Input penjualan</h2>
+      <form class="form-grid" onsubmit="return false">
+        <label class="field">Tanggal<input class="in" type="date" value="2026-11-30" id="s-date" max="2026-11-30"><small class="">Tanggal ke depan tidak bisa dipilih</small></label>
+        <label class="field">Cabang<input class="in" type="text" value="SGW · Sendok Garpu Warung" readonly ></label>
+        <label class="field">Total penjualan harian<div class="money"><span>Rp</span><input type="text" inputmode="numeric" placeholder="0" id="s-amount"></div></label>
+        <label class="field full">Catatan<input class="in" type="text" placeholder="Hujan deras sore, ada event live music, dll." id="s-note"></label>
+        <div class="field full"><div class="btn-row" style="justify-content:space-between;align-items:center"><span class="note">Edit hanya 7 hari ke belakang (23–30 Nov). Tanggal yang sudah ada datanya tidak bisa diinput ulang.</span>
+          <div class="btn-row"><button type="button" class="btn" id="s-cancel" hidden>Batal edit</button><button type="button" class="btn primary" data-toast="Penjualan disimpan">Simpan</button></div></div></div>
+      </form>
+    </section>
+    <div class="card flush">
+      <table>
+        <thead><tr><th>Tanggal</th><th class="r">Total penjualan</th><th>Catatan</th><th>Status</th><th class="r">Aksi</th></tr></thead>
+        <tbody>
+<tr><td><b>29 Nov 2026</b></td><td class="num">–</td><td class="trunc muted">–</td><td><span class="badge bw">Belum diinput</span></td><td class="r"><button type="button" class="btn sm outline" data-edit='{&quot;title&quot;: &quot;Input penjualan 29 Nov 2026&quot;, &quot;date&quot;: &quot;2026-11-29&quot;, &quot;amount&quot;: &quot;&quot;, &quot;note&quot;: &quot;&quot;, &quot;editing&quot;: false}'>Input</button></td></tr>
+<tr><td><b>28 Nov 2026</b></td><td class="num">Rp 14.820.000</td><td class="trunc muted">Weekend, ada event live music</td><td><span class="badge bn">Bisa diedit</span></td><td class="r"><button type="button" class="btn sm outline" data-edit='{&quot;title&quot;: &quot;Edit penjualan 28 Nov 2026&quot;, &quot;date&quot;: &quot;2026-11-28&quot;, &quot;amount&quot;: &quot;14.820.000&quot;, &quot;note&quot;: &quot;Weekend, ada event live music&quot;, &quot;editing&quot;: true}'>Edit</button></td></tr>
+<tr><td><b>27 Nov 2026</b></td><td class="num">Rp 10.150.000</td><td class="trunc muted">–</td><td><span class="badge bn">Bisa diedit</span></td><td class="r"><button type="button" class="btn sm outline" data-edit='{&quot;title&quot;: &quot;Edit penjualan 27 Nov 2026&quot;, &quot;date&quot;: &quot;2026-11-27&quot;, &quot;amount&quot;: &quot;10.150.000&quot;, &quot;note&quot;: &quot;&quot;, &quot;editing&quot;: true}'>Edit</button></td></tr>
+<tr><td><b>26 Nov 2026</b></td><td class="num">Rp 9.430.000</td><td class="trunc muted">Hujan deras sore hari</td><td><span class="badge bn">Bisa diedit</span></td><td class="r"><button type="button" class="btn sm outline" data-edit='{&quot;title&quot;: &quot;Edit penjualan 26 Nov 2026&quot;, &quot;date&quot;: &quot;2026-11-26&quot;, &quot;amount&quot;: &quot;9.430.000&quot;, &quot;note&quot;: &quot;Hujan deras sore hari&quot;, &quot;editing&quot;: true}'>Edit</button></td></tr>
+<tr><td><b>25 Nov 2026</b></td><td class="num">Rp 11.200.000</td><td class="trunc muted">Revisi: salah ketik nominal</td><td><span class="badge bn">Bisa diedit</span></td><td class="r"><button type="button" class="btn sm outline" data-edit='{&quot;title&quot;: &quot;Edit penjualan 25 Nov 2026&quot;, &quot;date&quot;: &quot;2026-11-25&quot;, &quot;amount&quot;: &quot;11.200.000&quot;, &quot;note&quot;: &quot;Revisi: salah ketik nominal&quot;, &quot;editing&quot;: true}'>Edit</button></td></tr>
+<tr><td><b>24 Nov 2026</b></td><td class="num">Rp 10.880.000</td><td class="trunc muted">–</td><td><span class="badge bn">Bisa diedit</span></td><td class="r"><button type="button" class="btn sm outline" data-edit='{&quot;title&quot;: &quot;Edit penjualan 24 Nov 2026&quot;, &quot;date&quot;: &quot;2026-11-24&quot;, &quot;amount&quot;: &quot;10.880.000&quot;, &quot;note&quot;: &quot;&quot;, &quot;editing&quot;: true}'>Edit</button></td></tr>
+<tr><td><b>23 Nov 2026</b></td><td class="num">Rp 9.760.000</td><td class="trunc muted">–</td><td><span class="badge bn">Bisa diedit</span></td><td class="r"><button type="button" class="btn sm outline" data-edit='{&quot;title&quot;: &quot;Edit penjualan 23 Nov 2026&quot;, &quot;date&quot;: &quot;2026-11-23&quot;, &quot;amount&quot;: &quot;9.760.000&quot;, &quot;note&quot;: &quot;&quot;, &quot;editing&quot;: true}'>Edit</button></td></tr>
+<tr><td><b>22 Nov 2026</b></td><td class="num">Rp 13.940.000</td><td class="trunc muted">Reservasi rombongan 25 pax</td><td><span class="badge bn">Lewat 7 hari</span></td><td class="r"><span class="muted">Terkunci</span></td></tr>
+<tr><td><b>21 Nov 2026</b></td><td class="num">Rp 14.110.000</td><td class="trunc muted">Weekend</td><td><span class="badge bn">Lewat 7 hari</span></td><td class="r"><span class="muted">Terkunci</span></td></tr>
+<tr><td><b>20 Nov 2026</b></td><td class="num">Rp 10.020.000</td><td class="trunc muted">–</td><td><span class="badge bp">Dibuka owner s/d 30 Nov 14:00</span></td><td class="r"><button type="button" class="btn sm outline" data-edit='{&quot;title&quot;: &quot;Edit penjualan 20 Nov 2026&quot;, &quot;date&quot;: &quot;2026-11-20&quot;, &quot;amount&quot;: &quot;10.020.000&quot;, &quot;note&quot;: &quot;&quot;, &quot;editing&quot;: true}'>Edit</button></td></tr>
+<tr><td><b>19 Nov 2026</b></td><td class="num">Rp 9.510.000</td><td class="trunc muted">–</td><td><span class="badge bn">Lewat 7 hari</span></td><td class="r"><span class="muted">Terkunci</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </main>
+</div>
+<script src="../assets/app.js"></script>
+</body>
+</html>

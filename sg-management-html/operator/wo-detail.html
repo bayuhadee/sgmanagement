@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Detail work order · SG Management</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<div class="app">
+  <aside class="side">
+    <div class="brand"><div class="logo">SG</div><div><b>SG Management</b><span>Operator</span></div></div>
+    <nav aria-label="Menu utama">
+      <p class="nav-h">Menu</p>
+      <a href="dashboard.html">Dashboard</a>
+      <a href="wo-list.html" aria-current="page">Work Order</a>
+      <a href="pr-list.html">Purchase Requisition</a>
+      <a href="penjualan.html">Penjualan</a>
+      <a href="op-list.html">Operational Problem</a>
+      <a href="google-review.html">Google Review</a>
+      
+    </nav>
+    <div class="who"><b>Andi Pratama</b><span>Operator · Sendok Garpu Warung</span><a class="logout" href="../index.html">Keluar</a></div>
+  </aside>
+  <main class="main">
+    <div class="ph">
+      <div><a class="back" href="wo-list.html">← Kembali ke list WO</a><h1>WO/SGW/KIT/2026/11/0008</h1><p>Sendok Garpu Warung · Kitchen · Perbaikan · 20 Nov 2026</p></div>
+      <div class="actions"><a class="btn" href="wo-print.html" >Cetak PDF</a><a class="btn" href="wo-form.html" >Edit</a></div>
+    </div>
+    <div class="split">
+      <div class="wide">
+        <section class="card">
+          <dl class="info">
+            <div><dt>Status pengerjaan</dt><dd><span class="badge bp" id="b-work">On Progress</span></dd></div>
+            <div><dt>Status manager</dt><dd><span class="badge ba" id="b-mgr">Approve</span></dd></div>
+            <div><dt>Status owner</dt><dd><span class="badge ba" id="b-own">Approve</span></dd></div>
+            <div><dt>Estimasi biaya</dt><dd><b>Rp 900.000</b></dd></div>
+            <div><dt>Harga aktual</dt><dd>Rp 860.000</dd></div>
+            <div><dt>Dibuat oleh</dt><dd>Andi Pratama</dd></div>
+            <div class="full"><dt>Deskripsi</dt><dd>Kompor wok nomor 2 bocor gas di sambungan selang. Sudah ditutup sementara, kompor tidak dipakai.</dd></div>
+          </dl>
+        </section>
+        <section class="card stack"><h2>Galeri foto (3)</h2><div class="gallery"><div class="ph-img">Foto sebelum 1</div><div class="ph-img">Foto sebelum 2</div><div class="ph-img">Nota teknisi</div></div></section>
+        <section class="card stack"><h2>Riwayat</h2><ol class="timeline"><li><span class="dot g"></span><div><p><b>Budi Santoso</b> (owner) approve</p><p>21 Nov 2026 10:02</p></div></li><li><span class="dot g"></span><div><p><b>Rina Wulandari</b> (manager) approve</p><p>20 Nov 2026 19:40 · "Segera, ganggu operasional."</p></div></li><li><span class="dot "></span><div><p><b>Andi Pratama</b> (operator) membuat WO</p><p>20 Nov 2026 15:12</p></div></li></ol></section>
+      </div>
+      <aside class="card accent stack narrow">
+        <h2>Status pengerjaan</h2>
+        <p class="note">Aktif karena approval sudah selesai. Diubah oleh operator. Perubahan status ini tidak mereset approval.</p>
+        <div class="seg col"><button aria-pressed="true" data-badge="#b-work|On Progress|bp">On Progress</button><button aria-pressed="false" data-badge="#b-work|Done|ba">Done</button></div>
+        <button type="button" class="btn primary" data-toast="Status pengerjaan disimpan">Simpan status</button>
+      </aside>
+    </div>
+  </main>
+</div>
+<script src="../assets/app.js"></script>
+</body>
+</html>

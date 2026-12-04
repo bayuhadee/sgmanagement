@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dashboard · SG Management</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<div class="app">
+  <aside class="side">
+    <div class="brand"><div class="logo">SG</div><div><b>SG Management</b><span>Manager</span></div></div>
+    <nav aria-label="Menu utama">
+      <p class="nav-h">Menu</p>
+      <a href="dashboard.html" aria-current="page">Dashboard</a>
+      <a href="wo-list.html">Work Order</a>
+      <a href="pr-list.html">Purchase Requisition</a>
+      <a href="penjualan.html">Penjualan</a>
+      <a href="op-list.html">Operational Problem</a>
+      <a href="google-review.html">Google Review</a>
+      
+    </nav>
+    <div class="who"><b>Rina Wulandari</b><span>Manager · SGW, NGR</span><a class="logout" href="../index.html">Keluar</a></div>
+  </aside>
+  <main class="main">
+    <div class="ph">
+      <div><h1>Dashboard</h1><p>Cabang akses: Sendok Garpu Warung, Ngaliir Resto · November 2026</p></div>
+      <div class="actions"><form class="actions" onsubmit="return false"><label class="field">Cabang<select class="in" ><option>Semua cabang akses</option><option>SGW · Sendok Garpu Warung</option><option>NGR · Ngaliir Resto</option></select></label><label class="field">Periode<input class="in" type="month" value="2026-11" ></label></form></div>
+    </div>
+
+    <section class="stack">
+      <h2>Work order per status</h2>
+      <div class="stats"><div class="stat"><span class="badge bw">Waiting approval</span><p class="v">3</p></div><div class="stat"><span class="badge bp">On Progress</span><p class="v">2</p></div><div class="stat"><span class="badge ba">Done</span><p class="v">2</p></div><div class="stat"><span class="badge br">Reject</span><p class="v">1</p></div></div>
+    </section>
+    <section class="stack">
+      <h2>Purchase requisition per status</h2>
+      <div class="stats"><div class="stat"><span class="badge bw">Waiting manager</span><p class="v">2</p></div><div class="stat"><span class="badge bw">Waiting owner</span><p class="v">0</p></div><div class="stat"><span class="badge br">Reject</span><p class="v">0</p></div><div class="stat"><span class="badge bp">Belum dibeli</span><p class="v">1</p></div><div class="stat"><span class="badge bn">Sudah dibeli</span><p class="v">1</p></div><div class="stat"><span class="badge ba">Barang diterima</span><p class="v">1</p></div></div>
+    </section>
+    <div class="grid" style="--min:340px">
+      <section class="card stack" style="padding-bottom:8px">
+        <div class="card-h"><h2>WO tertunda paling lama</h2><a href="wo-list.html">Lihat semua</a></div>
+        <div style="overflow-x:auto"><table><thead><tr><th>No WO</th><th>Status</th><th class="r">Tertunda</th></tr></thead><tbody><tr><td><a class="no" href="wo-detail.html">WO/SGW/BAR/2026/11/0003</a></td><td><span class="badge bw">Waiting owner</span></td><td class="r" style="color:#991B1B;font-weight:600">19 hari</td></tr>
+<tr><td><a class="no" href="wo-detail.html">WO/NGR/BAR/2026/11/0010</a></td><td><span class="badge bw">Waiting manager</span></td><td class="r">7 hari</td></tr>
+<tr><td><a class="no" href="wo-detail.html">WO/SGW/OTH/2026/11/0012</a></td><td><span class="badge bw">Waiting manager</span></td><td class="r">2 hari</td></tr></tbody></table></div>
+      </section>
+      <section class="card stack" style="padding-bottom:8px">
+        <div class="card-h"><h2>PR tertunda paling lama</h2><a href="pr-list.html">Lihat semua</a></div>
+        <div style="overflow-x:auto"><table><thead><tr><th>No PR</th><th>Status</th><th class="r">Tertunda</th></tr></thead><tbody><tr><td><a class="no" href="pr-detail.html">PR/NGR/BAR/2026/11/0005</a></td><td><span class="badge bw">Waiting manager</span></td><td class="r" style="color:#991B1B;font-weight:600">11 hari</td></tr>
+<tr><td><a class="no" href="pr-detail.html">PR/SGW/BAR/2026/11/0008</a></td><td><span class="badge bw">Waiting manager</span></td><td class="r">6 hari</td></tr>
+<tr><td><a class="no" href="pr-detail.html">PR/SGW/SRV/2026/11/0009</a></td><td><span class="badge bp">Belum dibeli</span></td><td class="r">4 hari</td></tr></tbody></table></div>
+      </section>
+    </div>
+    <section class="card stack">
+      <div class="card-h"><h2>Total penjualan bulan ini per cabang</h2><span class="muted">Total <b style="color:var(--ink)">Rp 581.350.000</b></span></div>
+      <div class="hbars"><div class="hbar"><b>Sendok Garpu Warung</b><div class="track"><div class="fill" style="width:100%"></div></div><span class="num">Rp 312.450.000</span></div><div class="hbar"><b>Ngaliir Resto</b><div class="track"><div class="fill" style="width:86%"></div></div><span class="num">Rp 268.900.000</span></div></div>
+    </section>
+    <section class="card stack">
+      <h2>Grafik penjualan harian (total cabang terpilih)</h2>
+      <div class="chart"><div class="bars"><div style="height:136px" title="1 Nov · Rp 22.6 jt"></div><div style="height:130px" title="2 Nov · Rp 21.6 jt"></div><div style="height:123px" title="3 Nov · Rp 20.5 jt"></div><div style="height:117px" title="4 Nov · Rp 19.5 jt"></div><div style="height:111px" title="5 Nov · Rp 18.5 jt"></div><div style="height:137px" title="6 Nov · Rp 22.8 jt"></div><div style="height:180px" title="7 Nov · Rp 30.0 jt"></div><div style="height:133px" title="8 Nov · Rp 22.1 jt"></div><div style="height:126px" title="9 Nov · Rp 21.0 jt"></div><div style="height:120px" title="10 Nov · Rp 20.0 jt"></div><div style="height:114px" title="11 Nov · Rp 19.0 jt"></div><div style="height:108px" title="12 Nov · Rp 18.0 jt"></div><div style="height:133px" title="13 Nov · Rp 22.2 jt"></div><div style="height:176px" title="14 Nov · Rp 29.3 jt"></div><div style="height:130px" title="15 Nov · Rp 21.6 jt"></div><div style="height:123px" title="16 Nov · Rp 20.5 jt"></div><div style="height:117px" title="17 Nov · Rp 19.5 jt"></div><div style="height:111px" title="18 Nov · Rp 18.5 jt"></div><div style="height:105px" title="19 Nov · Rp 17.5 jt"></div><div style="height:180px" title="20 Nov · Rp 30.0 jt"></div><div style="height:172px" title="21 Nov · Rp 28.7 jt"></div><div style="height:126px" title="22 Nov · Rp 21.0 jt"></div><div style="height:120px" title="23 Nov · Rp 20.0 jt"></div><div style="height:114px" title="24 Nov · Rp 19.0 jt"></div><div style="height:108px" title="25 Nov · Rp 18.0 jt"></div><div style="height:102px" title="26 Nov · Rp 17.0 jt"></div><div style="height:176px" title="27 Nov · Rp 29.3 jt"></div><div style="height:168px" title="28 Nov · Rp 28.0 jt"></div><div style="height:123px" title="29 Nov · Rp 20.5 jt"></div></div><div class="axis"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>10</span><span>11</span><span>12</span><span>13</span><span>14</span><span>15</span><span>16</span><span>17</span><span>18</span><span>19</span><span>20</span><span>21</span><span>22</span><span>23</span><span>24</span><span>25</span><span>26</span><span>27</span><span>28</span><span>29</span></div></div>
+      <p class="note">Arahkan kursor ke batang untuk melihat nominal. Data contoh.</p>
+    </section>
+  </main>
+</div>
+<script src="../assets/app.js"></script>
+</body>
+</html>

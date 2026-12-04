@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Setting approval · SG Management</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<div class="app">
+  <aside class="side">
+    <div class="brand"><div class="logo">SG</div><div><b>SG Management</b><span>Owner</span></div></div>
+    <nav aria-label="Menu utama">
+      <p class="nav-h">Menu</p>
+      <a href="dashboard.html">Dashboard</a>
+      <a href="wo-list.html">Work Order</a>
+      <a href="pr-list.html">Purchase Requisition</a>
+      <a href="penjualan.html">Penjualan</a>
+      <a href="op-list.html">Operational Problem</a>
+      <a href="google-review.html">Google Review</a>
+      <p class="nav-h">Pengaturan</p>
+      <a href="users.html">Kelola user</a>
+      <a href="branches.html">Kelola cabang</a>
+      <a href="settings.html" aria-current="page">Setting approval</a>
+      <a href="logs.html">Log aktivitas</a>
+    </nav>
+    <div class="who"><b>Budi Santoso</b><span>Owner · Semua cabang</span><a class="logout" href="../index.html">Keluar</a></div>
+  </aside>
+  <main class="main">
+    <div class="ph">
+      <div><h1>Setting batas approval owner</h1><p>Dokumen dengan total estimasi biaya sama dengan atau di atas batas perlu approval owner setelah manager. Di bawah batas, status owner otomatis “Tidak perlu”.</p></div>
+      
+    </div>
+    <form class="grid" style="--min:300px;max-width:920px" onsubmit="return false">
+      <section class="card stack"><h2>Work order</h2><label class="field">Batas approval owner<div class="money"><span>Rp</span><input type="text" inputmode="numeric" value="500.000" placeholder="0" ></div></label><p class="note">Terakhir diubah 1 Nov 2026 oleh Budi Santoso</p></section>
+      <section class="card stack"><h2>Purchase requisition</h2><label class="field">Batas approval owner<div class="money"><span>Rp</span><input type="text" inputmode="numeric" value="500.000" placeholder="0" ></div></label><p class="note">Dibandingkan dengan total estimasi semua item PR</p></section>
+      <div class="banner warn" style="grid-column:1/-1"><span style="flex:1 1 320px">Perubahan batas hanya berlaku untuk dokumen baru dan dokumen yang diedit setelah ini. Perubahan tercatat di log aktivitas.</span><button type="button" class="btn primary" data-toast="Setting disimpan">Simpan setting</button></div>
+    </form>
+  </main>
+</div>
+<script src="../assets/app.js"></script>
+</body>
+</html>

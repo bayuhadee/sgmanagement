@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Detail purchase requisition · SG Management</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<div class="app">
+  <aside class="side">
+    <div class="brand"><div class="logo">SG</div><div><b>SG Management</b><span>Operator</span></div></div>
+    <nav aria-label="Menu utama">
+      <p class="nav-h">Menu</p>
+      <a href="dashboard.html">Dashboard</a>
+      <a href="wo-list.html">Work Order</a>
+      <a href="pr-list.html" aria-current="page">Purchase Requisition</a>
+      <a href="penjualan.html">Penjualan</a>
+      <a href="op-list.html">Operational Problem</a>
+      <a href="google-review.html">Google Review</a>
+      
+    </nav>
+    <div class="who"><b>Andi Pratama</b><span>Operator · Sendok Garpu Warung</span><a class="logout" href="../index.html">Keluar</a></div>
+  </aside>
+  <main class="main">
+    <div class="ph">
+      <div><a class="back" href="pr-list.html">← Kembali ke list PR</a><h1>PR/SGW/KIT/2026/11/0007</h1><p>Sendok Garpu Warung · Kitchen · 21 Nov 2026 · dibuat Andi Pratama</p></div>
+      <div class="actions"><a class="btn" href="pr-print.html" >Cetak PDF</a><a class="btn" href="pr-form.html" >Edit</a></div>
+    </div>
+    <div class="split">
+      <div class="wide">
+        <section class="card">
+          <dl class="info">
+            <div><dt>Status manager</dt><dd><span class="badge ba" id="b-mgr">Approve</span></dd></div>
+            <div><dt>Status owner</dt><dd><span class="badge ba" id="b-own">Approve</span></dd></div>
+            <div><dt>Status pembelian</dt><dd><span class="badge bn" id="b-buy">Sudah dibeli</span></dd></div>
+            <div><dt>Catatan manager</dt><dd>Stok pisau lama sudah tumpul semua.</dd></div>
+            <div><dt>Deskripsi owner</dt><dd>OK, beli di supplier biasa.</dd></div>
+          </dl>
+        </section>
+        <section class="card flush"><table><thead><tr><th>#</th><th>Item</th><th class="r">Qty</th><th>Unit</th><th class="r">Estimasi total</th><th class="r">Harga aktual</th></tr></thead>
+          <tbody><tr><td>1</td><td>Pisau chef 8 inch</td><td class="r">2</td><td>pcs</td><td class="r">Rp 700.000</td><td class="r">Rp 680.000</td></tr><tr><td>2</td><td>Talenan HDPE hijau</td><td class="r">3</td><td>pcs</td><td class="r">Rp 360.000</td><td class="r">Rp 345.000</td></tr><tr><td>3</td><td>Sarung tangan anti potong</td><td class="r">4</td><td>pasang</td><td class="r">Rp 120.000</td><td class="r">Rp 120.000</td></tr><tr><td>4</td><td>Asahan batu 1000/6000</td><td class="r">1</td><td>pcs</td><td class="r">Rp 450.000</td><td class="r">Rp 430.000</td></tr><tr><td>5</td><td>Termometer probe</td><td class="r">2</td><td>pcs</td><td class="r">Rp 520.000</td><td class="r">Rp 498.000</td></tr></tbody><tfoot><tr><td colspan="4" class="r">Total</td><td class="r">Rp 2.150.000</td><td class="r">Rp 2.073.000</td></tr></tfoot></table></section>
+        <section class="card stack"><h2>Foto barang dan nota (3)</h2><div class="gallery"><div class="ph-img">Nota supplier</div><div class="ph-img">Foto barang 1</div><div class="ph-img">Foto barang 2</div></div></section>
+      </div>
+      <aside class="card accent stack narrow">
+        <h2>Status pembelian</h2>
+        <p class="note">Aktif karena approval sudah selesai. Diubah oleh operator. Perubahan status ini tidak mereset approval.</p>
+        <div class="seg col" role="group" aria-label="Status pembelian">
+          <button aria-pressed="false" data-badge="#b-buy|Belum dibeli|bp">Belum dibeli</button>
+          <button aria-pressed="true" data-badge="#b-buy|Sudah dibeli|bn">Sudah dibeli</button>
+          <button aria-pressed="false" data-badge="#b-buy|Barang diterima|ba">Barang diterima</button>
+        </div>
+        <button type="button" class="btn primary" data-toast="Status pembelian disimpan">Simpan status</button>
+      </aside>
+    </div>
+  </main>
+</div>
+<script src="../assets/app.js"></script>
+</body>
+</html>

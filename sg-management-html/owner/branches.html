@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kelola cabang · SG Management</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<div class="app">
+  <aside class="side">
+    <div class="brand"><div class="logo">SG</div><div><b>SG Management</b><span>Owner</span></div></div>
+    <nav aria-label="Menu utama">
+      <p class="nav-h">Menu</p>
+      <a href="dashboard.html">Dashboard</a>
+      <a href="wo-list.html">Work Order</a>
+      <a href="pr-list.html">Purchase Requisition</a>
+      <a href="penjualan.html">Penjualan</a>
+      <a href="op-list.html">Operational Problem</a>
+      <a href="google-review.html">Google Review</a>
+      <p class="nav-h">Pengaturan</p>
+      <a href="users.html">Kelola user</a>
+      <a href="branches.html" aria-current="page">Kelola cabang</a>
+      <a href="settings.html">Setting approval</a>
+      <a href="logs.html">Log aktivitas</a>
+    </nav>
+    <div class="who"><b>Budi Santoso</b><span>Owner · Semua cabang</span><a class="logout" href="../index.html">Keluar</a></div>
+  </aside>
+  <main class="main">
+    <div class="ph">
+      <div><h1>Kelola cabang</h1><p>Kode cabang dipakai di nomor dokumen, misal WO/<b>SGW</b>/BAR/2026/12/0001.</p></div>
+      
+    </div>
+    <div class="split">
+      <div class="wide">
+    <div class="card flush">
+      <table>
+        <thead><tr><th>Kode</th><th>Nama cabang</th><th>Manager</th><th>Google Place ID</th><th>Status</th><th>Aksi</th></tr></thead>
+        <tbody>
+<tr><td><b>SGW</b></td><td>Sendok Garpu Warung</td><td>Rina Wulandari</td><td class="muted" style="font-family:ui-monospace,monospace;font-size:13px">[PLACE_ID_SGW]</td><td><span class="badge ba">Aktif</span></td><td class="r"><a class="btn sm outline" href="#branch-form">Edit</a></td></tr>
+<tr><td><b>NGR</b></td><td>Ngaliir Resto</td><td>Rina Wulandari</td><td class="muted" style="font-family:ui-monospace,monospace;font-size:13px">[PLACE_ID_NGR]</td><td><span class="badge ba">Aktif</span></td><td class="r"><a class="btn sm outline" href="#branch-form">Edit</a></td></tr>
+<tr><td><b>KSK</b></td><td>Kosakota Denpasar</td><td>Kadek Arya</td><td class="muted" style="font-family:ui-monospace,monospace;font-size:13px">[PLACE_ID_KSK]</td><td><span class="badge ba">Aktif</span></td><td class="r"><a class="btn sm outline" href="#branch-form">Edit</a></td></tr>
+<tr><td><b>SGB</b></td><td>SG Bakery</td><td>Lina Hartono</td><td class="muted" style="font-family:ui-monospace,monospace;font-size:13px">[PLACE_ID_SGB]</td><td><span class="badge ba">Aktif</span></td><td class="r"><a class="btn sm outline" href="#branch-form">Edit</a></td></tr>
+<tr><td><b>GGN</b></td><td>Gigit Nastar</td><td>Lina Hartono</td><td class="muted" style="font-family:ui-monospace,monospace;font-size:13px">[PLACE_ID_GGN]</td><td><span class="badge ba">Aktif</span></td><td class="r"><a class="btn sm outline" href="#branch-form">Edit</a></td></tr>
+<tr><td><b>SCK</b></td><td>SG Central Kitchen</td><td>Lina Hartono</td><td class="muted" style="font-family:ui-monospace,monospace;font-size:13px">[PLACE_ID_SCK]</td><td><span class="badge ba">Aktif</span></td><td class="r"><a class="btn sm outline" href="#branch-form">Edit</a></td></tr>
+<tr><td><b>SCT</b></td><td>SG Catering</td><td>Lina Hartono</td><td class="muted" style="font-family:ui-monospace,monospace;font-size:13px">[PLACE_ID_SCT]</td><td><span class="badge ba">Aktif</span></td><td class="r"><a class="btn sm outline" href="#branch-form">Edit</a></td></tr>
+        </tbody>
+      </table>
+    </div>
+      </div>
+      <form class="card accent stack narrow" id="branch-form" onsubmit="return false">
+        <h2>Tambah cabang</h2>
+        <label class="field">Kode cabang<input class="in" type="text" placeholder="SGX" maxlength="5" style="text-transform:uppercase"><small class="">2–5 huruf, tidak bisa diubah setelah ada dokumen</small></label>
+        <label class="field">Nama cabang<input class="in" type="text" placeholder="Nama usaha" ></label>
+        <label class="field">Google Place ID<input class="in" type="text" placeholder="Salin dari Google Maps Place ID Finder" ><small class="">Dipakai untuk sinkron jumlah review harian</small></label>
+        <label class="check"><input type="checkbox" checked> <b>Cabang aktif</b></label>
+        <button type="button" class="btn primary" data-toast="Cabang disimpan">Simpan cabang</button>
+        <p class="note">Manager dan operator dihubungkan ke cabang dari menu <a href="users.html">Kelola user</a>.</p>
+      </form>
+    </div>
+  </main>
+</div>
+<script src="../assets/app.js"></script>
+</body>
+</html>

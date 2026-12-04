@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>List purchase requisition · SG Management</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<div class="app">
+  <aside class="side">
+    <div class="brand"><div class="logo">SG</div><div><b>SG Management</b><span>Manager</span></div></div>
+    <nav aria-label="Menu utama">
+      <p class="nav-h">Menu</p>
+      <a href="dashboard.html">Dashboard</a>
+      <a href="wo-list.html">Work Order</a>
+      <a href="pr-list.html" aria-current="page">Purchase Requisition</a>
+      <a href="penjualan.html">Penjualan</a>
+      <a href="op-list.html">Operational Problem</a>
+      <a href="google-review.html">Google Review</a>
+      
+    </nav>
+    <div class="who"><b>Rina Wulandari</b><span>Manager · SGW, NGR</span><a class="logout" href="../index.html">Keluar</a></div>
+  </aside>
+  <main class="main">
+    <div class="ph">
+      <div><h1>Purchase requisition</h1><p>Cabang akses: SGW, NGR · diurutkan dari tanggal terbaru</p></div>
+      <div class="actions"><button type="button" class="btn" data-toast="File Excel diunduh (prototipe)">Export Excel</button></div>
+    </div>
+    <form class="filters" onsubmit="return false">
+      <label class="field">No PR<input class="in" type="search" placeholder="PR/SGW/KIT/2026/11/0001" ></label>
+      <label class="field">Cabang<select class="in" ><option>Semua cabang akses</option><option>SGW · Sendok Garpu Warung</option><option>NGR · Ngaliir Resto</option></select></label>
+      <label class="field">Dari tanggal<input class="in" type="date" value="2026-11-01" ></label>
+      <label class="field">Sampai tanggal<input class="in" type="date" value="2026-11-30" ></label>
+      <label class="field">Status owner<select class="in" ><option>Semua</option><option>Waiting approval</option><option>Approve</option><option>Reject</option><option>Tidak perlu</option></select></label>
+      <button type="button" class="btn soft" data-toast="Filter diterapkan (prototipe)">Terapkan filter</button>
+    </form>
+    <div class="card flush">
+      <table>
+        <thead><tr><th>No PR</th><th>Tanggal</th><th>Cabang</th><th>Dept</th><th>Item</th><th class="r">Total estimasi</th><th>Manager</th><th>Owner</th><th>Pembelian</th><th></th></tr></thead>
+        <tbody>
+<tr><td><a class="no" href="pr-detail.html">PR/SGW/SRV/2026/11/0009</a></td><td>26 Nov 2026</td><td>SGW</td><td>Service</td><td class="trunc">3 item · Tisu, sedotan, napkin</td><td class="num">Rp 420.000</td><td><span class="badge ba">Approve</span></td><td><span class="badge bn">Tidak perlu</span></td><td><span class="badge bp">Belum dibeli</span></td><td><a href="pr-print.html">Cetak</a></td></tr>
+<tr><td><a class="no" href="pr-detail.html">PR/SGW/BAR/2026/11/0008</a></td><td>24 Nov 2026</td><td>SGW</td><td>BAR</td><td class="trunc">2 item · Gelas wine, shaker</td><td class="num">Rp 780.000</td><td><span class="badge bw">Waiting approval</span></td><td><span class="badge bw">Waiting approval</span></td><td><span class="badge bw">Waiting approval</span></td><td><a href="pr-print.html">Cetak</a></td></tr>
+<tr><td><a class="no" href="pr-detail.html">PR/SGW/KIT/2026/11/0007</a></td><td>21 Nov 2026</td><td>SGW</td><td>Kitchen</td><td class="trunc">5 item · Pisau chef, talenan, …</td><td class="num">Rp 2.150.000</td><td><span class="badge ba">Approve</span></td><td><span class="badge ba">Approve</span></td><td><span class="badge bn">Sudah dibeli</span></td><td><a href="pr-print.html">Cetak</a></td></tr>
+<tr><td><a class="no" href="pr-detail.html">PR/NGR/BAR/2026/11/0005</a></td><td>19 Nov 2026</td><td>NGR</td><td>BAR</td><td class="trunc">3 item · Sirup, gula cair, lemon</td><td class="num">Rp 540.000</td><td><span class="badge bw">Waiting approval</span></td><td><span class="badge bw">Waiting approval</span></td><td><span class="badge bw">Waiting approval</span></td><td><a href="pr-print.html">Cetak</a></td></tr>
+<tr><td><a class="no" href="pr-detail.html">PR/NGR/KIT/2026/11/0003</a></td><td>10 Nov 2026</td><td>NGR</td><td>Kitchen</td><td class="trunc">2 item · Minyak goreng, garam</td><td class="num">Rp 610.000</td><td><span class="badge ba">Approve</span></td><td><span class="badge ba">Approve</span></td><td><span class="badge ba">Barang diterima</span></td><td><a href="pr-print.html">Cetak</a></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="pager"><span>Menampilkan 5 PR</span><span>Halaman 1 / 1</span></div>
+  </main>
+</div>
+<script src="../assets/app.js"></script>
+</body>
+</html>

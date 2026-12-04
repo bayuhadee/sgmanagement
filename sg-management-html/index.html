@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Login · SG Management</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<div class="center">
+  <div class="login">
+    <div class="stack" style="gap:6px">
+      <div class="logo">SG</div>
+      <h1 style="margin-top:10px">SG Management</h1>
+      <p class="muted">Work order, pembelian dan laporan operasional cabang</p>
+    </div>
+    <form class="stack" onsubmit="return false">
+      <label class="field">Username<input class="in" type="text" placeholder="andi.sgw" autocomplete="username"></label>
+      <label class="field">Password<input class="in" type="password" placeholder="••••••••" autocomplete="current-password"></label>
+      <a class="btn primary" href="operator/dashboard.html">Masuk</a>
+    </form>
+    <div class="stack" style="gap:8px">
+      <p class="note"><b>Prototipe:</b> pilih role untuk melihat halaman masing-masing akses.</p>
+      <div class="role-links">
+        <a href="operator/dashboard.html">Operator<span>Andi · SGW</span></a>
+        <a href="manager/dashboard.html">Manager<span>Rina · SGW, NGR</span></a>
+        <a href="owner/dashboard.html">Owner<span>Budi · semua cabang</span></a>
+      </div>
+    </div>
+    <p class="note">Owner, manager dan operator masuk dari halaman yang sama. Menu menyesuaikan role dan cabang akun. Lupa password? Hubungi owner.</p>
+  </div>
+</div>
+</body>
+</html>

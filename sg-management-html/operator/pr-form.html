@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Buat purchase requisition · SG Management</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<div class="app">
+  <aside class="side">
+    <div class="brand"><div class="logo">SG</div><div><b>SG Management</b><span>Operator</span></div></div>
+    <nav aria-label="Menu utama">
+      <p class="nav-h">Menu</p>
+      <a href="dashboard.html">Dashboard</a>
+      <a href="wo-list.html">Work Order</a>
+      <a href="pr-list.html" aria-current="page">Purchase Requisition</a>
+      <a href="penjualan.html">Penjualan</a>
+      <a href="op-list.html">Operational Problem</a>
+      <a href="google-review.html">Google Review</a>
+      
+    </nav>
+    <div class="who"><b>Andi Pratama</b><span>Operator · Sendok Garpu Warung</span><a class="logout" href="../index.html">Keluar</a></div>
+  </aside>
+  <main class="main">
+    <div class="ph">
+      <div><a class="back" href="pr-list.html">← Kembali ke list PR</a><h1>Buat purchase requisition</h1></div>
+      
+    </div>
+    <form class="stack" style="max-width:1000px" onsubmit="return false">
+      <section class="card form-grid" style="--min:200px">
+        <label class="field">No PR<input class="in" type="text" value="PR/SGW/KIT/2026/11/0010" readonly ><small class="">Dibuat otomatis</small></label>
+        <label class="field">Tanggal<input class="in" type="date" value="2026-11-30" ></label>
+        <label class="field">Cabang<input class="in" type="text" value="SGW · Sendok Garpu Warung" readonly ></label>
+        <label class="field">Departemen<select class="in" ><option>Kitchen</option><option>BAR</option><option>Service</option><option>Other</option></select></label>
+      </section>
+      <section class="card stack">
+        <div class="card-h"><h2>Daftar item</h2><button type="button" class="btn outline" id="add-item">+ Tambah item</button></div>
+        <div style="overflow-x:auto">
+          <table class="items" style="min-width:820px">
+            <thead><tr><th style="width:32px">#</th><th>Item</th><th style="width:80px">Qty</th><th style="width:110px">Unit</th><th style="width:170px">Estimasi biaya total</th><th style="width:170px">Harga aktual</th><th style="width:52px"></th></tr></thead>
+            <tbody id="items-body"><tr><td class="n muted">1</td><td><input class="in" value="Pisau chef 8 inch" aria-label="Item"></td><td><input class="in" value="2" style="text-align:right" aria-label="Qty"></td><td><input class="in" value="pcs" aria-label="Unit"></td><td><div class="money"><span>Rp</span><input value="700.000" aria-label="Estimasi biaya total"></div></td><td><div class="money"><span>Rp</span><input placeholder="0" aria-label="Harga aktual"></div></td><td><button type="button" class="btn sm danger" data-del-row aria-label="Hapus item">×</button></td></tr><tr><td class="n muted">2</td><td><input class="in" value="Talenan HDPE hijau" aria-label="Item"></td><td><input class="in" value="3" style="text-align:right" aria-label="Qty"></td><td><input class="in" value="pcs" aria-label="Unit"></td><td><div class="money"><span>Rp</span><input value="360.000" aria-label="Estimasi biaya total"></div></td><td><div class="money"><span>Rp</span><input placeholder="0" aria-label="Harga aktual"></div></td><td><button type="button" class="btn sm danger" data-del-row aria-label="Hapus item">×</button></td></tr><tr><td class="n muted">3</td><td><input class="in" value="Sarung tangan anti potong" aria-label="Item"></td><td><input class="in" value="4" style="text-align:right" aria-label="Qty"></td><td><input class="in" value="pasang" aria-label="Unit"></td><td><div class="money"><span>Rp</span><input value="120.000" aria-label="Estimasi biaya total"></div></td><td><div class="money"><span>Rp</span><input placeholder="0" aria-label="Harga aktual"></div></td><td><button type="button" class="btn sm danger" data-del-row aria-label="Hapus item">×</button></td></tr></tbody>
+            <tfoot><tr><td colspan="4" class="r">Total</td><td class="r">Rp 1.180.000</td><td class="r muted">Rp 0</td><td></td></tr></tfoot>
+          </table>
+        </div>
+        <p class="note" style="color:#92400E">Total estimasi ≥ Rp 500.000 (batas PR): perlu approval owner setelah manager.</p>
+      </section>
+      <section class="card stack">
+        <div class="card-h"><h2>Foto</h2><span class="muted">0 / 10 foto</span></div>
+        <label class="drop"><b>Upload foto barang dan nota pembelian di sini</b><span>Klik atau seret foto. Maks 10 foto, otomatis diperkecil ke lebar 800px.</span>
+          <input type="file" accept="image/*" multiple data-gallery="pr-gal" aria-label="Upload foto barang dan nota pembelian di sini"></label>
+        <div class="gallery" id="pr-gal"></div>
+      </section>
+      <section class="card" style="display:flex;flex-wrap:wrap;gap:24px;align-items:center">
+        <div class="stack" style="gap:6px"><span class="note"><b>Status manager</b></span><span class="badge bw">Waiting approval</span></div>
+        <div class="stack" style="gap:6px"><span class="note"><b>Status owner</b></span><span class="badge bw">Waiting approval</span></div>
+        <div class="stack" style="gap:6px"><span class="note"><b>Status pembelian</b></span><span class="badge bw">Waiting approval</span></div>
+        <p class="note" style="flex:1 1 260px">Edit item, harga aktual atau foto setelah submit akan mereset approval manager dan owner.</p>
+      </section>
+      <div class="btn-row right"><a class="btn" href="pr-list.html" >Batal</a><a class="btn primary" href="pr-detail.html" >Simpan &amp; ajukan</a></div>
+    </form>
+  </main>
+</div>
+<script src="../assets/app.js"></script>
+</body>
+</html>

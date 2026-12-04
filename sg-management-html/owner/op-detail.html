@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Detail operational problem · SG Management</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<div class="app">
+  <aside class="side">
+    <div class="brand"><div class="logo">SG</div><div><b>SG Management</b><span>Owner</span></div></div>
+    <nav aria-label="Menu utama">
+      <p class="nav-h">Menu</p>
+      <a href="dashboard.html">Dashboard</a>
+      <a href="wo-list.html">Work Order</a>
+      <a href="pr-list.html">Purchase Requisition</a>
+      <a href="penjualan.html">Penjualan</a>
+      <a href="op-list.html" aria-current="page">Operational Problem</a>
+      <a href="google-review.html">Google Review</a>
+      <p class="nav-h">Pengaturan</p>
+      <a href="users.html">Kelola user</a>
+      <a href="branches.html">Kelola cabang</a>
+      <a href="settings.html">Setting approval</a>
+      <a href="logs.html">Log aktivitas</a>
+    </nav>
+    <div class="who"><b>Budi Santoso</b><span>Owner · Semua cabang</span><a class="logout" href="../index.html">Keluar</a></div>
+  </aside>
+  <main class="main">
+    <div class="ph">
+      <div><a class="back" href="op-list.html">← Kembali ke list</a><h1>Gas LPG sering habis sebelum jadwal</h1><p>OP/SGW/KIT/2026/11/0005 · Sendok Garpu Warung · Kitchen · 20 Nov 2026 · Andi Pratama</p></div>
+      <div class="actions"><a class="btn" href="op-print.html" >Cetak PDF</a></div>
+    </div>
+    <div class="split">
+      <div class="wide">
+        <section class="card">
+          <dl class="info">
+            <div><dt>Status manager</dt><dd><span class="badge ba" id="b-mgr">Approve</span></dd></div>
+            <div><dt>Urgensi</dt><dd><span class="badge bo" id="b-urg">Sedang</span></dd></div>
+            <div><dt>Status owner</dt><dd><span class="badge bw" id="b-own">Waiting follow up</span></dd></div>
+            <div><dt>Catatan manager</dt><dd>Sudah konfirmasi ke supplier, butuh keputusan owner soal tambah tabung cadangan.</dd></div>
+            <div class="full"><dt>Deskripsi masalah</dt><dd>Tabung LPG 50 kg habis 2–3 hari lebih cepat dari jadwal pengiriman supplier. Minggu ini dapur sempat berhenti 1 jam saat jam makan siang. Dugaan: pemakaian naik karena menu baru, atau ada kebocoran di regulator kompor wok.</dd></div>
+          </dl>
+        </section>
+        <section class="card stack"><h2>Foto (2)</h2><div class="gallery"><div class="ph-img">Foto tabung</div><div class="ph-img">Jadwal supplier</div></div></section>
+      </div>
+      <aside class="card accent stack narrow">
+        <h2>Follow up owner</h2>
+        <p class="note">Urgensi diisi manager dan tidak bisa diubah owner.</p>
+        <label class="field">Catatan owner (opsional)<textarea class="in" rows="4" placeholder="Minta supplier tambah jadwal kirim. Cek regulator wok."></textarea></label>
+        <button type="button" class="btn primary" data-badge="#b-own|Follow up|ba" data-toast="Ditandai sudah follow up">Tandai sudah follow up</button>
+      </aside>
+    </div>
+  </main>
+</div>
+<script src="../assets/app.js"></script>
+</body>
+</html>

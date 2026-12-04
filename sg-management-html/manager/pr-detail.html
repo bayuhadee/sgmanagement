@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Detail purchase requisition · SG Management</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<div class="app">
+  <aside class="side">
+    <div class="brand"><div class="logo">SG</div><div><b>SG Management</b><span>Manager</span></div></div>
+    <nav aria-label="Menu utama">
+      <p class="nav-h">Menu</p>
+      <a href="dashboard.html">Dashboard</a>
+      <a href="wo-list.html">Work Order</a>
+      <a href="pr-list.html" aria-current="page">Purchase Requisition</a>
+      <a href="penjualan.html">Penjualan</a>
+      <a href="op-list.html">Operational Problem</a>
+      <a href="google-review.html">Google Review</a>
+      
+    </nav>
+    <div class="who"><b>Rina Wulandari</b><span>Manager · SGW, NGR</span><a class="logout" href="../index.html">Keluar</a></div>
+  </aside>
+  <main class="main">
+    <div class="ph">
+      <div><a class="back" href="pr-list.html">← Kembali ke list PR</a><h1>PR/SGW/BAR/2026/11/0008</h1><p>Sendok Garpu Warung · BAR · 24 Nov 2026 · dibuat Andi Pratama</p></div>
+      <div class="actions"><a class="btn" href="pr-print.html" >Cetak PDF</a></div>
+    </div>
+    <div class="split">
+      <div class="wide">
+        <section class="card">
+          <dl class="info">
+            <div><dt>Status manager</dt><dd><span class="badge bw" id="b-mgr">Waiting approval</span></dd></div>
+            <div><dt>Status owner</dt><dd><span class="badge bw" id="b-own">Waiting approval</span></dd></div>
+            <div><dt>Status pembelian</dt><dd><span class="badge bw" id="b-buy">Waiting approval</span></dd></div>
+            <div><dt>Catatan manager</dt><dd>–</dd></div>
+            <div><dt>Deskripsi owner</dt><dd>–</dd></div>
+          </dl>
+        </section>
+        <section class="card flush"><table><thead><tr><th>#</th><th>Item</th><th class="r">Qty</th><th>Unit</th><th class="r">Estimasi total</th><th class="r">Harga aktual</th></tr></thead>
+          <tbody><tr><td>1</td><td>Gelas wine</td><td class="r">24</td><td>pcs</td><td class="r">Rp 480.000</td><td class="r">–</td></tr><tr><td>2</td><td>Boston shaker</td><td class="r">4</td><td>pcs</td><td class="r">Rp 300.000</td><td class="r">–</td></tr></tbody><tfoot><tr><td colspan="4" class="r">Total</td><td class="r">Rp 780.000</td><td class="r">–</td></tr></tfoot></table></section>
+        <section class="card stack"><h2>Foto barang dan nota (1)</h2><div class="gallery"><div class="ph-img">Foto gelas pecah</div></div></section>
+      </div>
+      <aside class="card accent stack narrow">
+        <h2>Approval manager</h2>
+        <p class="note">Total estimasi Rp 780.000 ≥ batas PR Rp 500.000. Setelah approve, PR diteruskan ke owner.</p>
+        <label class="field">Catatan manager<textarea class="in" rows="3" placeholder="Wajib diisi jika reject"></textarea></label>
+        <div class="btn-row"><button type="button" class="btn ok block" data-badge="#b-mgr|Approve|ba" data-toast="PR di-approve, diteruskan ke owner">Approve</button><button type="button" class="btn danger block" data-badge="#b-mgr|Reject|br" data-toast="PR di-reject">Reject</button></div>
+      </aside>
+    </div>
+  </main>
+</div>
+<script src="../assets/app.js"></script>
+</body>
+</html>

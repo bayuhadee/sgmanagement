@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Google review · SG Management</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<div class="app">
+  <aside class="side">
+    <div class="brand"><div class="logo">SG</div><div><b>SG Management</b><span>Manager</span></div></div>
+    <nav aria-label="Menu utama">
+      <p class="nav-h">Menu</p>
+      <a href="dashboard.html">Dashboard</a>
+      <a href="wo-list.html">Work Order</a>
+      <a href="pr-list.html">Purchase Requisition</a>
+      <a href="penjualan.html">Penjualan</a>
+      <a href="op-list.html">Operational Problem</a>
+      <a href="google-review.html" aria-current="page">Google Review</a>
+      
+    </nav>
+    <div class="who"><b>Rina Wulandari</b><span>Manager · SGW, NGR</span><a class="logout" href="../index.html">Keluar</a></div>
+  </aside>
+  <main class="main">
+    <div class="ph">
+      <div><h1>Google review harian</h1><p>Jumlah review baru per cabang per hari. Sinkron otomatis tiap hari 06.00 WITA.</p></div>
+      <div class="actions"><span class="pill-ok">Sinkron terakhir 30 Nov 2026 06:00</span></div>
+    </div>
+    <form class="filters" onsubmit="return false">
+      <label class="field">Cabang<select class="in" ><option>Semua cabang akses</option><option>SGW · Sendok Garpu Warung</option><option>NGR · Ngaliir Resto</option></select></label>
+      <label class="field">Dari tanggal<input class="in" type="date" value="2026-11-16" ></label>
+      <label class="field">Sampai tanggal<input class="in" type="date" value="2026-11-29" ></label>
+      <button type="button" class="btn soft" data-toast="Filter diterapkan (prototipe)">Terapkan filter</button>
+    </form>
+    <div class="stats"><div class="stat dark"><p class="l">Total review baru</p><p class="v">91</p></div><div class="stat"><p class="l">SGW · Sendok Garpu Warung</p><p class="v">63</p></div><div class="stat"><p class="l">NGR · Ngaliir Resto</p><p class="v">28</p></div></div>
+    <section class="card stack"><h2>Review baru per hari</h2><div class="chart"><div class="bars"><div style="height:106px" title="16 Nov · 5 review"></div><div style="height:170px" title="17 Nov · 8 review"></div><div style="height:149px" title="18 Nov · 7 review"></div><div style="height:128px" title="19 Nov · 6 review"></div><div style="height:106px" title="20 Nov · 5 review"></div><div style="height:170px" title="21 Nov · 8 review"></div><div style="height:149px" title="22 Nov · 7 review"></div><div style="height:128px" title="23 Nov · 6 review"></div><div style="height:106px" title="24 Nov · 5 review"></div><div style="height:170px" title="25 Nov · 8 review"></div><div style="height:149px" title="26 Nov · 7 review"></div><div style="height:128px" title="27 Nov · 6 review"></div><div style="height:106px" title="28 Nov · 5 review"></div><div style="height:170px" title="29 Nov · 8 review"></div></div><div class="axis"><span>16</span><span>17</span><span>18</span><span>19</span><span>20</span><span>21</span><span>22</span><span>23</span><span>24</span><span>25</span><span>26</span><span>27</span><span>28</span><span>29</span></div></div></section>
+    <div class="card flush">
+      <table>
+        <thead><tr><th>Tanggal</th><th class="r">SGW</th><th class="r">NGR</th><th class="r">Total</th></tr></thead>
+        <tbody>
+<tr><td><b>29 Nov 2026</b></td><td class="r">6</td><td class="r">2</td><td class="r"><b>8</b></td></tr>
+<tr><td><b>28 Nov 2026</b></td><td class="r">3</td><td class="r">2</td><td class="r"><b>5</b></td></tr>
+<tr><td><b>27 Nov 2026</b></td><td class="r">4</td><td class="r">2</td><td class="r"><b>6</b></td></tr>
+<tr><td><b>26 Nov 2026</b></td><td class="r">5</td><td class="r">2</td><td class="r"><b>7</b></td></tr>
+<tr><td><b>25 Nov 2026</b></td><td class="r">6</td><td class="r">2</td><td class="r"><b>8</b></td></tr>
+<tr><td><b>24 Nov 2026</b></td><td class="r">3</td><td class="r">2</td><td class="r"><b>5</b></td></tr>
+<tr><td><b>23 Nov 2026</b></td><td class="r">4</td><td class="r">2</td><td class="r"><b>6</b></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note">Data dicatat sebagai tanggal kemarin (sinkron 06.00 WITA). Data contoh.</p>
+  </main>
+</div>
+<script src="../assets/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Detail work order · SG Management</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<div class="app">
+  <aside class="side">
+    <div class="brand"><div class="logo">SG</div><div><b>SG Management</b><span>Manager</span></div></div>
+    <nav aria-label="Menu utama">
+      <p class="nav-h">Menu</p>
+      <a href="dashboard.html">Dashboard</a>
+      <a href="wo-list.html" aria-current="page">Work Order</a>
+      <a href="pr-list.html">Purchase Requisition</a>
+      <a href="penjualan.html">Penjualan</a>
+      <a href="op-list.html">Operational Problem</a>
+      <a href="google-review.html">Google Review</a>
+      
+    </nav>
+    <div class="who"><b>Rina Wulandari</b><span>Manager · SGW, NGR</span><a class="logout" href="../index.html">Keluar</a></div>
+  </aside>
+  <main class="main">
+    <div class="ph">
+      <div><a class="back" href="wo-list.html">← Kembali ke list WO</a><h1>WO/SGW/OTH/2026/11/0012</h1><p>Sendok Garpu Warung · Other · Perbaikan · 28 Nov 2026</p></div>
+      <div class="actions"><a class="btn" href="wo-print.html" >Cetak PDF</a></div>
+    </div>
+    <div class="split">
+      <div class="wide">
+        <section class="card">
+          <dl class="info">
+            <div><dt>Status pengerjaan</dt><dd><span class="badge bw" id="b-work">Waiting approval</span></dd></div>
+            <div><dt>Status manager</dt><dd><span class="badge bw" id="b-mgr">Waiting approval</span></dd></div>
+            <div><dt>Status owner</dt><dd><span class="badge bw" id="b-own">Waiting approval</span></dd></div>
+            <div><dt>Estimasi biaya</dt><dd><b>Rp 350.000</b></dd></div>
+            <div><dt>Harga aktual</dt><dd>–</dd></div>
+            <div><dt>Dibuat oleh</dt><dd>Andi Pratama</dd></div>
+            <div class="full"><dt>Deskripsi</dt><dd>Engsel pintu toilet tamu lepas, pintu tidak bisa ditutup rapat. Perlu ganti 2 engsel dan baut.</dd></div>
+          </dl>
+        </section>
+        <section class="card stack"><h2>Galeri foto (2)</h2><div class="gallery"><div class="ph-img">Foto engsel</div><div class="ph-img">Foto pintu</div></div></section>
+        <section class="card stack"><h2>Riwayat</h2><ol class="timeline"><li><span class="dot "></span><div><p><b>Andi Pratama</b> (operator) membuat WO</p><p>28 Nov 2026 11:20</p></div></li></ol></section>
+      </div>
+      <aside class="card accent stack narrow">
+        <h2>Approval manager</h2>
+        <p class="note">Estimasi Rp 350.000 di bawah batas Rp 500.000. Setelah approve, status owner otomatis "Tidak perlu".</p>
+        <label class="field">Catatan manager<textarea class="in" rows="3" placeholder="Wajib diisi jika reject"></textarea></label>
+        <div class="btn-row"><button type="button" class="btn ok block" data-badge="#b-mgr|Approve|ba;#b-own|Tidak perlu|bn" data-toast="WO di-approve">Approve</button><button type="button" class="btn danger block" data-badge="#b-mgr|Reject|br" data-toast="WO di-reject">Reject</button></div>
+      </aside>
+    </div>
+  </main>
+</div>
+<script src="../assets/app.js"></script>
+</body>
+</html>

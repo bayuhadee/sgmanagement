@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Detail operational problem · SG Management</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<div class="app">
+  <aside class="side">
+    <div class="brand"><div class="logo">SG</div><div><b>SG Management</b><span>Manager</span></div></div>
+    <nav aria-label="Menu utama">
+      <p class="nav-h">Menu</p>
+      <a href="dashboard.html">Dashboard</a>
+      <a href="wo-list.html">Work Order</a>
+      <a href="pr-list.html">Purchase Requisition</a>
+      <a href="penjualan.html">Penjualan</a>
+      <a href="op-list.html" aria-current="page">Operational Problem</a>
+      <a href="google-review.html">Google Review</a>
+      
+    </nav>
+    <div class="who"><b>Rina Wulandari</b><span>Manager · SGW, NGR</span><a class="logout" href="../index.html">Keluar</a></div>
+  </aside>
+  <main class="main">
+    <div class="ph">
+      <div><a class="back" href="op-list.html">← Kembali ke list</a><h1>AC area smoking mati</h1><p>OP/NGR/SRV/2026/11/0006 · Ngaliir Resto · Service · 28 Nov 2026 · Sari Rahma</p></div>
+      <div class="actions"><a class="btn" href="op-print.html" >Cetak PDF</a></div>
+    </div>
+    <div class="split">
+      <div class="wide">
+        <section class="card">
+          <dl class="info">
+            <div><dt>Status manager</dt><dd><span class="badge bw" id="b-mgr">Waiting approval</span></dd></div>
+            <div><dt>Urgensi</dt><dd><span class="badge bn" id="b-urg">Belum diisi</span></dd></div>
+            <div><dt>Status owner</dt><dd><span class="badge bn" id="b-own">Belum terkirim</span></dd></div>
+            <div><dt>Catatan manager</dt><dd>–</dd></div>
+            <div class="full"><dt>Deskripsi masalah</dt><dd>AC di area smoking mati total sejak kemarin sore. Tamu pindah ke area dalam sehingga meja non-smoking penuh. Teknisi langganan baru bisa datang 3 hari lagi.</dd></div>
+          </dl>
+        </section>
+        <section class="card stack"><h2>Foto (2)</h2><div class="gallery"><div class="ph-img">Foto unit AC</div><div class="ph-img">Foto area smoking</div></div></section>
+      </div>
+      <aside class="card accent stack narrow">
+        <h2>Approval manager</h2>
+        <fieldset><legend>Tingkat urgensi (wajib saat approve)</legend>
+          <div class="seg"><button aria-pressed="false" data-badge="#b-urg|Rendah|bn">Rendah</button><button aria-pressed="false" data-badge="#b-urg|Sedang|bo">Sedang</button><button aria-pressed="true" data-badge="#b-urg|Tinggi|br">Tinggi</button></div></fieldset>
+        <label class="field">Catatan manager<textarea class="in" rows="3" placeholder="Wajib diisi jika reject"></textarea></label>
+        <div class="btn-row"><button type="button" class="btn ok block" data-badge="#b-mgr|Approve|ba;#b-own|Waiting follow up|bw" data-toast="Laporan di-approve dan dikirim ke owner">Approve</button><button type="button" class="btn danger block" data-badge="#b-mgr|Reject|br" data-toast="Laporan di-reject">Reject</button></div>
+        <p class="note">Setelah approve, laporan terkunci untuk operator dan muncul di list owner.</p>
+      </aside>
+    </div>
+  </main>
+</div>
+<script src="../assets/app.js"></script>
+</body>
+</html>
