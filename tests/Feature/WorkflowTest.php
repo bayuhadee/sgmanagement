@@ -353,7 +353,8 @@ class WorkflowTest extends TestCase
         Livewire::test(ManageGoogleReviewSnapshots::class)->assertActionHidden('refresh');
 
         $this->actingAs($this->owner);
-        Livewire::test(ManageGoogleReviewSnapshots::class)->callAction('refresh')->assertNotified('Data Google review diperbarui');
+        Livewire::test(ManageGoogleReviewSnapshots::class)->callAction('refresh')->assertNotified('Data Google review diperbarui')
+            ->assertCanSeeTableRecords(GoogleReviewSnapshot::whereDate('date', today())->get());
 
         $today = GoogleReviewSnapshot::where('branch_id', $sgw->id)->whereDate('date', today())->first();
         $this->assertSame(120, $today->total_reviews);

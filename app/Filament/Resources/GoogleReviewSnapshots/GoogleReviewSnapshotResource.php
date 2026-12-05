@@ -83,7 +83,7 @@ class GoogleReviewSnapshotResource extends Resource
                     ->label('Periode')
                     ->schema([
                         DatePicker::make('from')->label('Dari tanggal')->native(false)->displayFormat('d M Y')->default(today()->subDays(14)),
-                        DatePicker::make('until')->label('Sampai tanggal')->native(false)->displayFormat('d M Y')->default(today()->subDay()),
+                        DatePicker::make('until')->label('Sampai tanggal')->native(false)->displayFormat('d M Y')->default(today()),
                     ])
                     ->columns(2)
                     ->query(fn (Builder $query, array $data): Builder => $query
