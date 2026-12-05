@@ -71,7 +71,9 @@ class UserResource extends Resource
 
     public static function form(Schema $schema): Schema
     {
-        $isOwnerRecord = fn (?User $record): bool => $record?->isOwner() ?? false;
+        // Owner tidak bisa mengubah role / menonaktifkan akunnya sendiri, agar selalu ada owner aktif.
+        $isSelf = fn (?User $record): bool => $record !== null && $record->is(auth()->user());
+        $isOwnerRole = fn (Get $get): bool => in_array($get('role'), [Role::Owner, Role::Owner->value], true);
 
         return $schema
             ->components([
@@ -86,11 +88,13 @@ class UserResource extends Resource
                     ->validationMessages(['regex' => 'Username hanya huruf kecil, angka, titik, - atau _ (tanpa spasi).']),
                 ToggleButtons::make('role')
                     ->label('Role')
-                    ->options([Role::Operator->value => 'Operator', Role::Manager->value => 'Manager'])
+                    ->options(Role::options())
                     ->inline()
                     ->required()
                     ->live()
-                    ->hidden($isOwnerRecord),
+                    ->helperText(fn (Get $get): ?string => $isOwnerRole($get)
+                        ? 'Owner punya akses penuh: semua cabang, approval owner, dan menu Pengaturan.' : null)
+                    ->hidden($isSelf),
                 Select::make('branches')
                     ->label('Cabang')
                     ->relationship('branches', 'name', fn (Builder $query) => $query->orderBy('code'))
@@ -108,7 +112,7 @@ class UserResource extends Resource
                         },
                     ])
                     ->validationMessages(['required' => 'Pilih minimal 1 cabang.'])
-                    ->hidden($isOwnerRecord),
+                    ->hidden($isOwnerRole),
                 TextInput::make('password')
                     ->label(fn (string $operation): string => $operation === 'create' ? 'Password' : 'Password baru')
                     ->password()
@@ -121,7 +125,7 @@ class UserResource extends Resource
                     ->label('Akun aktif')
                     ->default(true)
                     ->helperText('User nonaktif tidak bisa login.')
-                    ->hidden($isOwnerRecord),
+                    ->hidden($isSelf),
             ])
             ->columns(1);
     }
@@ -149,6 +153,7 @@ class UserResource extends Resource
                         self::$snapshotBefore = self::snapshot($record);
                     })
                     ->after(function (User $record, array $data): void {
+                        self::detachBranchesIfOwner($record);
                         $after = self::snapshot($record->fresh('branches'));
                         $before = self::$snapshotBefore ?? $after;
                         $action = $before['is_active'] && ! $after['is_active'] ? 'deactivate' : 'update';
@@ -158,6 +163,14 @@ class UserResource extends Resource
                     ->successNotificationTitle('User disimpan'),
             ])
             ->paginated([25, 50]);
+    }
+
+    /** Owner otomatis memegang semua cabang, jadi relasi cabang lamanya dilepas. */
+    public static function detachBranchesIfOwner(User $user): void
+    {
+        if ($user->isOwner()) {
+            $user->branches()->detach();
+        }
     }
 
     /** @return array<string, mixed> */

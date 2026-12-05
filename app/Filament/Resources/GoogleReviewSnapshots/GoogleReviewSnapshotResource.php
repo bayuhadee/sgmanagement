@@ -62,7 +62,7 @@ class GoogleReviewSnapshotResource extends Resource
             ->modifyQueryUsing(fn (Builder $query) => $query->with('branch'))
             ->defaultSort(fn (Builder $query) => $query->orderByDesc('date')->orderBy('branch_id'))
             ->groups([
-                Group::make('date')->label('Tanggal')->date()->collapsible()
+                Group::make('date')->label('Tanggal')->collapsible()
                     ->getTitleFromRecordUsing(fn (GoogleReviewSnapshot $r): string => tgl($r->date, true)),
                 Group::make('branch.name')->label('Cabang')->collapsible(),
             ])

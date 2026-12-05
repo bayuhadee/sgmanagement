@@ -6,6 +6,7 @@ use App\Filament\Pages\ApprovalSettings;
 use App\Filament\Pages\Auth\Login;
 use App\Filament\Resources\DailySales\Pages\ManageDailySales;
 use App\Filament\Resources\Departments\Pages\ManageDepartments;
+use App\Filament\Resources\GoogleReviewSnapshots\Pages\ManageGoogleReviewSnapshots;
 use App\Filament\Resources\OperationalProblems\Pages\CreateOperationalProblem;
 use App\Filament\Resources\OperationalProblems\Pages\ViewOperationalProblem;
 use App\Filament\Resources\PurchaseRequisitions\Pages\CreatePurchaseRequisition;
@@ -20,6 +21,7 @@ use App\Filament\Resources\WorkOrders\Pages\ViewWorkOrder;
 use App\Models\Branch;
 use App\Models\DailySale;
 use App\Models\Department;
+use App\Models\GoogleReviewSnapshot;
 use App\Models\OperationalProblem;
 use App\Models\PurchaseRequisition;
 use App\Models\Setting;
@@ -31,6 +33,7 @@ use Filament\Actions\Testing\TestAction;
 use Filament\Facades\Filament;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Http\UploadedFile;
+use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Storage;
 use Livewire\Livewire;
 use Tests\TestCase;
@@ -338,6 +341,25 @@ class WorkflowTest extends TestCase
         $this->assertSame(2000000, $old->fresh()->total_sales);
     }
 
+    public function test_google_review_refresh_button_syncs_today(): void
+    {
+        config(['services.google_places.key' => 'test-key']);
+        Http::fake(['places.googleapis.com/*' => Http::response(['rating' => 4.6, 'userRatingCount' => 120])]);
+        $sgw = Branch::where('code', 'SGW')->first();
+        $sgw->update(['google_place_id' => 'place-sgw']);
+        GoogleReviewSnapshot::create(['branch_id' => $sgw->id, 'date' => today()->subDay(), 'rating' => 4.5, 'total_reviews' => 115, 'new_reviews' => 0]);
+
+        $this->actingAs($this->operator);
+        Livewire::test(ManageGoogleReviewSnapshots::class)->assertActionHidden('refresh');
+
+        $this->actingAs($this->owner);
+        Livewire::test(ManageGoogleReviewSnapshots::class)->callAction('refresh')->assertNotified('Data Google review diperbarui');
+
+        $today = GoogleReviewSnapshot::where('branch_id', $sgw->id)->whereDate('date', today())->first();
+        $this->assertSame(120, $today->total_reviews);
+        $this->assertSame(5, $today->new_reviews);
+    }
+
     public function test_owner_manages_users_and_thresholds(): void
     {
         $this->actingAs($this->owner);
@@ -352,6 +374,28 @@ class WorkflowTest extends TestCase
                 'branches' => [$sgw->id], 'password' => 'password123', 'is_active' => true])
             ->assertHasNoActionErrors();
         $this->assertSame(['SGW'], User::where('username', 'budi')->first()->branches->pluck('code')->all());
+
+        // Owner baru tidak perlu cabang dan langsung bisa membuka menu Pengaturan.
+        Livewire::test(ManageUsers::class)
+            ->callAction('create', ['name' => 'Sari', 'username' => 'sari', 'role' => 'owner',
+                'password' => 'password123', 'is_active' => true])
+            ->assertHasNoActionErrors();
+        $sari = User::where('username', 'sari')->first();
+        $this->assertTrue($sari->isOwner());
+        $this->assertSame([], $sari->branches->pluck('code')->all());
+        $this->as($sari)->get('/pengaturan/users')->assertOk();
+
+        // Owner tidak bisa mengubah role / status akunnya sendiri, tapi bisa untuk owner lain.
+        $this->actingAs($this->owner);
+        Livewire::test(ManageUsers::class)
+            ->mountAction(TestAction::make(EditAction::class)->table($this->owner))
+            ->assertActionDataSet(['name' => $this->owner->name])
+            ->assertFormFieldHidden('role')
+            ->assertFormFieldHidden('is_active');
+        Livewire::test(ManageUsers::class)
+            ->mountAction(TestAction::make(EditAction::class)->table($sari))
+            ->assertFormFieldVisible('role')
+            ->assertFormFieldVisible('is_active');
 
         Livewire::test(ApprovalSettings::class)
             ->fillForm(['wo' => 750000, 'pr' => 1000000])
